@@ -1,1032 +1,917 @@
-<!DOCTYPE html><html class="dark" lang="en"><head><meta charset="utf-8"><meta content="width=device-width, initial-scale=1.0" name="viewport"><title>Epinoia Horizon — Creative Research &amp; Development Collective</title><meta name="description" content="Epinoia Horizon is a creative research and development collective exploring emerging technology and creative practice."><link rel="canonical" href="https://epinoiahorizon.com/"><link rel="icon" href="/assets/favicon.svg" type="image/svg+xml"><meta name="theme-color" content="#111319"><meta property="og:type" content="website"><meta property="og:site_name" content="Epinoia Horizon"><meta property="og:url" content="https://epinoiahorizon.com/"><meta property="og:title" content="Epinoia Horizon — Creative Research &amp; Development Collective"><meta property="og:description" content="Research, design and engineering in one creative practice."><meta property="og:image" content="https://epinoiahorizon.com/assets/og-cover.png"><meta property="og:image:alt" content="Epinoia Horizon — Creative Research and Development Collective"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Epinoia Horizon — Creative Research &amp; Development Collective"><meta name="twitter:description" content="Research, design and engineering in one creative practice."><meta name="twitter:image" content="https://epinoiahorizon.com/assets/og-cover.png"><meta content="web_standard" name="shell-type"><link href="https://fonts.googleapis.com" rel="preconnect"><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"><link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;800;900&amp;family=Plus+Jakarta+Sans:wght@300;400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;family=Syne:wght@600;700;800&amp;display=swap" rel="stylesheet"><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"><style>@layer base { html, body { margin: 0; padding: 0; } body { overscroll-behavior: none; } main > :first-child { margin-top: 0 !important; } main > :last-child { margin-bottom: 0 !important; } } ::-webkit-scrollbar { display: none; }
-.gold-glow { box-shadow: 0 0 25px -3px rgba(251, 191, 36, 0.35); }
-.gold-border { border: 1px solid rgba(251, 191, 36, 0.22); }
-.gold-gradient-text { background: linear-gradient(135deg, #ffe1a7 0%, #fbbf24 60%, #b3eeff 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
-.serif-display { font-family: 'Cinzel', serif; }
-</style><script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script><script id="tailwind-config">tailwind.config = {
-  darkMode: "class",
-  theme: {
-    extend: {
-      colors: {
-        "on-surface": "#e2e2ea",
-        "surface-container-low": "#191c21",
-        "secondary-fixed": "#e9ddff",
-        "inverse-on-surface": "#2e3036",
-        "on-background": "#e2e2ea",
-        secondary: "#d0bcff",
-        "on-tertiary-fixed": "#001f26",
-        "surface-container-high": "#282a30",
-        "on-primary-fixed-variant": "#5c4300",
-        "surface-container-lowest": "#0c0e13",
-        background: "#111319",
-        "surface-dim": "#111319",
-        "on-secondary-fixed": "#23005c",
-        surface: "#111319",
-        "secondary-container": "#571bc1",
-        "surface-bright": "#37393f",
-        error: "#ffb4ab",
-        "tertiary-container": "#4fd9f8",
-        "surface-tint": "#f9bd22",
-        tertiary: "#b3eeff",
-        "inverse-surface": "#e2e2ea",
-        "on-primary": "#402d00",
-        "surface-variant": "#33353b",
-        "primary-fixed-dim": "#f9bd22",
-        "tertiary-fixed": "#acedff",
-        primary: "#ffe1a7",
-        "on-secondary-container": "#c4abff",
-        "on-secondary": "#3c0091",
-        "on-surface-variant": "#d3c5ac",
-        "on-tertiary": "#003640",
-        "error-container": "#93000a",
-        "primary-container": "#fbbf24",
-        "outline-variant": "#4f4633",
-        "on-primary-fixed": "#261a00",
-        "on-error": "#690005",
-        "secondary-fixed-dim": "#d0bcff",
-        "primary-fixed": "#ffdf9f",
-        "on-tertiary-container": "#005c6d",
-        "on-secondary-fixed-variant": "#5516be",
-        "surface-container": "#1d2025",
-        "on-error-container": "#ffdad6",
-        outline: "#9c8f79",
-        "inverse-primary": "#795900",
-        "on-primary-container": "#6c4f00",
-        "on-tertiary-fixed-variant": "#004e5c",
-        "tertiary-fixed-dim": "#4cd7f6",
-        "surface-container-highest": "#33353b"
-      },
-      borderRadius: {DEFAULT: "0.25rem", lg: "0.5rem", xl: "0.75rem", full: "9999px"},
-      fontFamily: {
-        "display-hero": ["Cinzel", "Syne", "serif"],
-        "headline-lg": ["Cinzel", "serif"],
-        "headline-md": ["Cinzel", "serif"],
-        "body-lg": ["Plus Jakarta Sans", "Inter", "sans-serif"],
-        "body-md": ["Plus Jakarta Sans", "Inter", "sans-serif"],
-        "body-sm": ["Plus Jakarta Sans", "Inter", "sans-serif"],
-        "label-badge": ["JetBrains Mono", "monospace"],
-        "label-code": ["JetBrains Mono", "monospace"]
-      }
-    }
-  }
-};</script></head><body class="bg-surface font-body-md text-on-surface antialiased selection:bg-primary-container selection:text-on-primary-container">
-<!-- 3. STREAMLINED REFINED NAVIGATION BAR -->
-<header class="fixed top-0 left-0 right-0 z-50 bg-[#0c0e13]/85 backdrop-blur-2xl border-b border-primary/10 shadow-[0_4px_30px_rgba(0,0,0,0.6)]"><div class="h-20 max-w-[1360px] mx-auto px-4 xl:px-6 flex items-center justify-between gap-4"><div class="flex items-center gap-3 shrink-0 min-w-0"><a class="flex items-center gap-3 group" href="#hero" onclick="window.scrollTo({top: 0, behavior: 'smooth'}); return false;"><div class="w-9 h-9 rounded-xl bg-surface-container-high border border-primary/30 flex items-center justify-center shadow-[0_0_16px_rgba(251,191,36,0.2)] group-hover:border-primary transition-all"><span class="material-symbols-outlined text-primary-container text-[20px]">auto_awesome</span></div><div class="flex flex-col"><div class="flex items-center gap-2"><span class="font-display-hero text-[15px] font-bold tracking-[0.18em] text-white group-hover:text-primary transition-colors uppercase">EPINOIA HORIZON</span><span class="px-2 py-0.5 rounded-full bg-secondary-container/40 border border-secondary/30 text-on-secondary-container font-label-badge text-[9px] uppercase tracking-wider">R&amp;D COLLECTIVE</span></div><span class="hidden 2xl:block font-label-code text-[10px] text-on-surface-variant/80 tracking-widest uppercase mt-0.5">CREATIVE R&D COLLECTIVE · RESEARCH &amp; DEVELOPMENT</span></div></a></div><nav class="hidden lg:flex items-center gap-4 bg-surface-container-lowest/80 px-4 py-2 rounded-full border border-outline-variant/30 shadow-[inset_0_1px_4px_rgba(0,0,0,0.8)] backdrop-blur-md"><a class="font-body-sm text-[13px] tracking-wide text-primary font-semibold hover:text-white transition-colors whitespace-nowrap" href="#hero">Collective R&amp;D</a><a class="hidden 2xl:block font-body-sm text-[13px] tracking-wide text-on-surface-variant hover:text-on-surface transition-colors whitespace-nowrap" href="#dual-gateway">Team &amp; About</a><a class="hidden xl:block font-body-sm text-[13px] tracking-wide text-on-surface-variant hover:text-on-surface transition-colors whitespace-nowrap" href="#capabilities">Consultancy</a><a class="hidden 2xl:block font-body-sm text-[13px] tracking-wide text-on-surface-variant hover:text-on-surface transition-colors whitespace-nowrap" href="#vault-section">Focus Areas</a><a class="px-3 py-1 rounded-full bg-secondary-container/30 border border-secondary/40 text-secondary hover:text-white hover:bg-secondary-container/60 flex items-center gap-1.5 text-[12px] font-label-code transition-all shadow-[0_0_12px_rgba(208,188,255,0.15)] whitespace-nowrap" href="#planner-section" title="Project Planner"><span class="material-symbols-outlined text-[15px] text-secondary">psychology_alt</span><span class="font-semibold tracking-wider">PROJECT PLANNER</span></a></nav><div class="flex items-center gap-2.5 shrink-0"><a class="hidden xl:flex items-center gap-1.5 px-3 py-2 rounded-xl border border-outline-variant/40 hover:border-primary/60 hover:text-primary text-on-surface-variant font-body-sm text-[12px] font-medium tracking-wide transition-all whitespace-nowrap" href="https://epinoia-portal.pages.dev/"><span class="material-symbols-outlined text-[15px]">login</span><span>Member Portal</span></a><a class="px-3.5 py-2 rounded-xl bg-surface-container-low/80 border border-secondary/30 hover:border-secondary hover:bg-secondary-container/20 text-secondary font-body-sm text-[12px] font-medium tracking-wide flex items-center gap-1.5 transition-all shadow-[0_0_12px_rgba(208,188,255,0.15)] whitespace-nowrap" href="/collaboration-enquiry/"><span class="material-symbols-outlined text-[15px]">badge</span><span>Collaborate</span></a><a class="px-4 py-2 rounded-xl bg-primary-container text-on-primary-container font-body-sm text-[12px] font-bold tracking-wider uppercase flex items-center gap-1.5 shadow-[0_0_18px_rgba(251,191,36,0.35)] hover:brightness-110 active:scale-95 transition-all whitespace-nowrap" href="/project-enquiry/"><span class="material-symbols-outlined text-[16px]">lightbulb</span><span>Project Enquiry</span></a></div></div></header>
-<main class="w-full pt-20 bg-surface min-h-screen"><div class="flex flex-col w-full text-on-surface">
-<!-- Ambient Dynamic Canvas / Lighting Accents -->
-<div class="relative w-full overflow-hidden">
-<div class="absolute -top-36 left-1/2 -translate-x-1/2 w-[1100px] h-[550px] bg-primary-container/10 blur-[150px] pointer-events-none rounded-full"></div>
-<div class="absolute top-96 left-10 w-[500px] h-[500px] bg-secondary-container/15 blur-[140px] pointer-events-none rounded-full"></div>
-<div class="absolute top-[1300px] right-10 w-[550px] h-[550px] bg-tertiary-container/10 blur-[150px] pointer-events-none rounded-full"></div>
-<!-- 1. HERO SECTION -->
-<section class="relative w-full max-w-[1360px] mx-auto px-6 pt-12 pb-20" id="hero">
-<!-- Eyebrow Pill -->
-<div class="flex flex-wrap items-center justify-between gap-4 mb-8">
-<div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-surface-container-high/80 border border-primary/25 backdrop-blur-md shadow-[0_0_16px_rgba(251,191,36,0.15)]">
-<span class="w-2 h-2 rounded-full bg-primary-container animate-ping"></span>
-<span class="font-label-badge text-[11px] text-primary uppercase tracking-[0.18em]">CREATIVE R&amp;D COLLECTIVE · RESEARCH · DESIGN · DEVELOPMENT</span>
-</div>
-<div class="hidden md:flex items-center gap-2.5 px-3.5 py-1.5 rounded-md bg-surface-container-lowest border border-outline-variant/30 font-label-code text-label-code text-on-surface-variant">
-<span class="w-1.5 h-1.5 rounded-full bg-tertiary-container"></span>
-<span>Project Brief Builder · Local Preview</span>
-</div>
-</div>
-<!-- Main Hero Grid -->
-<div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-<!-- Left Hero Copy (7 cols) -->
-<div class="lg:col-span-7 flex flex-col gap-6">
-<div class="flex flex-col gap-3"><span class="font-label-code text-xs text-secondary tracking-[0.2em] uppercase">CREATIVE RESEARCH · EMERGING TECHNOLOGY</span><h1 class="font-display-hero text-[36px] sm:text-[44px] lg:text-[48px] uppercase tracking-tight text-white leading-[1.15]">EPINOIA HORIZON <span class="gold-gradient-text">— CREATIVE RESEARCH &amp; DEVELOPMENT</span></h1><span class="font-display-hero text-[20px] sm:text-[24px] text-primary/90 uppercase tracking-widest font-normal">RESEARCH · DESIGN · ENGINEERING</span></div>
-<p class="font-body-lg text-[16px] text-on-surface-variant max-w-xl font-normal leading-relaxed">
-            Epinoia Horizon is a creative research and development collective exploring emerging technology, software, 3D and digital craft. We turn questions into experiments, prototypes and useful tools.
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EPINOIA — 3D High Jewelry Atelier</title>
+  <meta
+    name="description"
+    content="Explore bespoke pendants, sculpted cuff bracelets, cathedral rings, and drop earrings in real-time interactive 3D."
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap"
+    rel="stylesheet"
+  />
+  <script type="module" crossorigin src="/assets/index-Blv3lUWj.js"></script>
+  <link rel="modulepreload" crossorigin href="/assets/three-Bl8hd7AU.js">
+  <link rel="stylesheet" crossorigin href="/assets/index-CIjtUkN8.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <!-- Top Atelier Navigation -->
+  <header class="site-header" id="site-header">
+    <div class="header-inner">
+      <a href="#top" class="brand-mark" aria-label="EPINOIA Home">
+        <span class="brand-crest" aria-hidden="true">◆</span>
+        <span class="brand-wordmark" id="brand-wordmark">EPINOIA</span>
+        <span class="brand-sub" id="brand-sub">HAUTE JOAILLERIE</span>
+      </a>
+
+      <nav class="primary-nav" aria-label="Primary">
+        <a href="#collection">Collection</a>
+        <a href="#atelier">3D Atelier</a>
+        <a href="#craft">Savoir-Faire</a>
+        <a href="#concierge">Bespoke Concierge</a>
+      </nav>
+
+      <div class="header-actions">
+        <button
+          type="button"
+          class="btn-dev-trigger"
+          id="open-dev-panel-btn"
+          title="Open Live Dev Panel (Ctrl+Shift+D)"
+        >
+          <span class="dev-dot" aria-hidden="true"></span>
+          <span>Dev Panel</span>
+        </button>
+        <button type="button" class="btn-ghost btn-sm" id="open-atelier-jump">
+          Customize Piece
+        </button>
+        <button
+          type="button"
+          class="account-trigger"
+          id="account-trigger"
+          aria-label="Sign in or create an account"
+        >
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+            <circle cx="12" cy="8" r="3.6" />
+            <path d="M4.8 20c1.1-3.6 4-5.4 7.2-5.4s6.1 1.8 7.2 5.4" />
+          </svg>
+          <span id="account-trigger-label">Sign In</span>
+        </button>
+        <button
+          type="button"
+          class="cart-trigger"
+          id="open-cart-btn"
+          aria-label="Open shopping bag"
+        >
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+            <path d="M6 8h12l1 13H5L6 8Z" />
+            <path d="M9 8V6a3 3 0 0 1 6 0v2" />
+          </svg>
+          <span>Bag</span>
+          <span class="cart-badge" id="cart-count">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- HERO: Full-Viewport Interactive 3D Jewelry Stage -->
+    <section class="hero" id="top" aria-labelledby="hero-heading">
+      <div class="hero-ambient" aria-hidden="true"></div>
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow" id="hero-eyebrow">Real-Time Interactive 3D Maison</p>
+          <h1 id="hero-heading" class="hero-title">
+            Light, Sculpted in <em>Solid Gold</em> &amp; Fire.
+          </h1>
+          <p class="hero-lead" id="hero-lead">
+            Inspect every facet, prong, and pavé channel in live 360° studio lighting.
+            Crafted for pendants, sculpted cuffs, tennis bracelets, and heirloom solitaires.
           </p>
-<!-- 4. TWO CLEAR ENGAGEMENT PATHWAYS (HERO CTA DUAL CHOICES) -->
-<div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
-<!-- Option A: Client / Customer -->
-<a class="p-4 rounded-2xl bg-gradient-to-br from-primary-container/20 via-surface-container-high to-surface-container-low border border-primary/40 hover:border-primary flex flex-col justify-between group shadow-[0_0_24px_rgba(251,191,36,0.18)] hover:shadow-[0_0_30px_rgba(251,191,36,0.32)] transition-all" href="/project-enquiry/">
-<div class="flex items-center justify-between mb-2">
-<span class="font-label-badge text-[10px] text-primary-container font-bold tracking-widest uppercase">PROJECT ENQUIRY</span>
-<span class="material-symbols-outlined text-primary-container group-hover:translate-x-0.5 transition-transform">arrow_forward</span>
-</div>
-<div>
-<span class="font-display-hero text-[16px] font-bold text-white group-hover:text-primary transition-colors block">Bring a Research Question</span>
-<p class="font-body-sm text-[12px] text-on-surface-variant mt-1 leading-normal">
-                  Tell us about a question, idea, prototype or project you would like to explore.
-                </p>
-</div>
-<div class="mt-3 flex items-center gap-2 text-primary text-[12px] font-label-code font-semibold">
-<span class="material-symbols-outlined text-[15px]">verified_user</span>
-<span>Start with a Conversation</span>
-</div>
-</a>
-<!-- Option B: Consultant -->
-<a class="p-4 rounded-2xl bg-surface-container-lowest/90 border border-outline-variant/40 hover:border-secondary/60 flex flex-col justify-between group hover:bg-surface-container-low transition-all" href="/collaboration-enquiry/">
-<div class="flex items-center justify-between mb-2">
-<span class="font-label-badge text-[10px] text-secondary font-bold tracking-widest uppercase">CREATIVE COLLABORATION</span>
-<span class="material-symbols-outlined text-secondary group-hover:translate-x-0.5 transition-transform">arrow_forward</span>
-</div>
-<div>
-<span class="font-display-hero text-[16px] font-bold text-white group-hover:text-secondary transition-colors block">Share Your Practice</span>
-<p class="font-body-sm text-[12px] text-on-surface-variant mt-1 leading-normal">
-                  We welcome collaborators across research, design, software, 3D and digital craft. Share your interests and relevant work.
-                </p>
-</div>
-<div class="mt-3 flex items-center gap-2 text-secondary text-[12px] font-label-code font-semibold">
-<span class="material-symbols-outlined text-[15px]">badge</span>
-<span>Interdisciplinary by Nature</span>
-</div>
-</a>
-</div>
-<!-- Quick Terminal Install Chip & Telemetry -->
-<div class="flex flex-wrap items-center gap-4 pt-1">
-<div class="group flex items-center gap-3 px-4 py-2.5 rounded-xl bg-surface-container-lowest border border-outline-variant/30 shadow-[inset_0_1px_3px_rgba(0,0,0,0.8)] cursor-pointer hover:border-primary/40 transition-colors" onclick="navigator.clipboard.writeText('epinoiahorizon@gmail.com'); const el = document.getElementById('copy-feedback'); el.classList.remove('opacity-0'); setTimeout(()=&gt;el.classList.add('opacity-0'), 2000);">
-<span class="font-label-code text-label-code text-tertiary-container">@</span>
-<span class="font-label-code text-label-code text-on-surface select-all">epinoiahorizon@gmail.com</span>
-<span class="material-symbols-outlined text-[16px] text-on-surface-variant group-hover:text-primary transition-colors">content_copy</span>
-</div>
-<span class="font-label-badge text-label-badge text-primary opacity-0 transition-opacity" id="copy-feedback">Email address copied</span>
-</div>
-<!-- Micro Spec Grid -->
-<div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-3">
-<div class="p-3 rounded-xl bg-surface-container-low/60 border border-outline-variant/20 flex flex-col">
-<span class="font-label-code text-[11px] text-secondary uppercase">Focus Areas</span>
-<span class="font-display-hero text-[17px] font-bold text-white">AI · Software</span>
-</div>
-<div class="p-3 rounded-xl bg-surface-container-low/60 border border-outline-variant/20 flex flex-col">
-<span class="font-label-code text-[11px] text-primary uppercase">Practice</span>
-<span class="font-display-hero text-[17px] font-bold text-white">Research → Prototype</span>
-</div>
-<div class="p-3 rounded-xl bg-surface-container-low/60 border border-outline-variant/20 flex flex-col">
-<span class="font-label-code text-[11px] text-tertiary-container uppercase">Work Modes</span>
-<span class="font-display-hero text-[17px] font-bold text-white">Digital & Physical</span>
-</div>
-<div class="p-3 rounded-xl bg-surface-container-low/60 border border-outline-variant/20 flex flex-col">
-<span class="font-label-code text-[11px] text-primary-fixed uppercase">Collaborations</span>
-<span class="font-display-hero text-[17px] font-bold text-white">By Enquiry</span>
-</div>
-</div>
-</div>
-<!-- Right 3D Interactive Viewport (5 cols) - PRESERVE ORIGINAL 3D ANIMATION CONCEPT -->
-<div class="lg:col-span-5 relative">
-<!-- Glassmorphic HUD Bracket Container -->
-<div class="relative rounded-2xl bg-surface-container-lowest/90 border border-primary/25 shadow-[0_12px_45px_rgba(0,0,0,0.9)] overflow-hidden">
-<!-- Viewport Top Bar -->
-<div class="flex items-center justify-between px-4 py-3 bg-surface-container-high/70 backdrop-blur-md border-b border-outline-variant/25">
-<div class="flex items-center gap-2">
-<span class="w-2.5 h-2.5 rounded-full bg-error animate-pulse"></span>
-<span class="font-label-code text-label-code text-primary tracking-wide">CONCEPT_VIEWPORT::READY</span>
-</div>
-<div class="flex items-center gap-2">
-<span class="px-2 py-0.5 rounded bg-surface-container border border-outline-variant/30 font-label-badge text-label-badge text-tertiary">INTERACTIVE STUDY</span>
-<span class="font-label-badge text-label-badge text-on-surface-variant">MODE_3D</span>
-</div>
-</div>
-<!-- Embedded 3D Canvas Scene & Telemetry Overlay -->
-<div class="relative w-full h-[520px] bg-[#0c0e13] flex items-center justify-center overflow-hidden">
-<!-- ThreeJS Scene Canvas Container / Placeholder Integration -->
-<div class="absolute inset-0 w-full h-full bg-transparent flex items-center justify-center">
-<!-- Fallback / Arcane Crystal Talisman 3D Wireframe Presentation -->
-<div class="relative w-64 h-64 flex items-center justify-center">
-<div class="absolute inset-0 rounded-full border border-primary/20 animate-spin" style="animation-duration: 22s;"></div>
-<div class="absolute inset-4 rounded-full border border-secondary/25 animate-spin" style="animation-duration: 15s; animation-direction: reverse;"></div>
-<div class="absolute inset-8 rounded-full border border-tertiary/20 animate-spin" style="animation-duration: 30s;"></div>
-<!-- Arcane Center Crystal Emblem -->
-<div id="visual-artifact" class="w-28 h-28 rounded-2xl rotate-45 border-2 border-primary/70 bg-gradient-to-tr from-primary-container/20 to-secondary-container/20 shadow-[0_0_35px_rgba(251,191,36,0.35)] flex items-center justify-center backdrop-blur-sm">
-<span class="material-symbols-outlined -rotate-45 text-primary text-[48px] drop-shadow-[0_0_12px_rgba(251,191,36,0.8)]">diamond</span>
-</div>
-</div>
-</div>
-<!-- Live Coordinate HUD Overlay (Floating bottom left) -->
-<div class="absolute bottom-4 left-4 p-3 rounded-xl bg-surface-container-lowest/90 border border-outline-variant/30 backdrop-blur-md font-label-code text-label-code text-on-surface-variant flex flex-col gap-1 shadow-xl pointer-events-none">
-<div class="flex items-center gap-2 text-primary">
-<span class="material-symbols-outlined text-[15px]">sensors</span>
-<span class="tracking-wider" id="viewport-mode">MODE: GOLD FIELD</span>
-</div>
-<div class="text-[11px] text-tertiary">ORBIT: ON · FOCUS: SPATIAL STUDY</div>
-<div class="text-[10px] text-on-surface-variant/80">ILLUSTRATIVE PREVIEW · NO LIVE METRICS</div>
-</div>
-<!-- Interactive HUD Shaders Switchers (Floating top right) -->
-<div class="absolute top-4 right-4 flex flex-col gap-1.5 z-10">
-<button type="button" data-visual-mode="gold" aria-pressed="true" onclick="setVisualMode('gold')" class="px-2.5 py-1 rounded bg-surface-container-high/90 hover:bg-surface-bright text-primary border border-primary/30 font-label-badge text-label-badge flex items-center gap-1 shadow transition-colors">
-<span class="material-symbols-outlined text-[13px]">light_mode</span>GOLD_FIELD
-                </button>
-<button type="button" data-visual-mode="cyan" aria-pressed="false" onclick="setVisualMode('cyan')" class="px-2.5 py-1 rounded bg-surface-container-high/90 hover:bg-surface-bright text-tertiary border border-tertiary/30 font-label-badge text-label-badge flex items-center gap-1 shadow transition-colors">
-<span class="material-symbols-outlined text-[13px]">ac_unit</span>CYAN_GRID
-                </button>
-<button type="button" data-visual-mode="violet" aria-pressed="false" onclick="setVisualMode('violet')" class="px-2.5 py-1 rounded bg-surface-container-high/90 hover:bg-surface-bright text-secondary border border-secondary/30 font-label-badge text-label-badge flex items-center gap-1 shadow transition-colors">
-<span class="material-symbols-outlined text-[13px]">cyclone</span>VIOLET_ORBIT
-                </button>
-</div>
-<!-- HUD Reticle Decoration -->
-<div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-48 h-48 pointer-events-none flex items-center justify-center opacity-40">
-<div class="w-full h-[1px] bg-gradient-to-r from-transparent via-primary/40 to-transparent"></div>
-<div class="absolute h-full w-[1px] bg-gradient-to-b from-transparent via-primary/40 to-transparent"></div>
-</div>
-</div>
-<!-- Viewport Bottom Telemetry Footer -->
-<div class="flex items-center justify-between px-4 py-2.5 bg-surface-container-high/60 border-t border-outline-variant/25 font-label-code text-label-code text-on-surface-variant">
-<span>STUDY: SPATIAL FORM</span>
-<span class="text-primary-container font-semibold">MODE: INTERACTIVE</span>
-</div>
-</div>
-</div>
-</div>
-</section>
-<!-- 4. DEDICATED SECTION: "WAYS TO WORK TOGETHER" -->
-<section class="w-full bg-surface-container-lowest/90 py-20 border-y border-primary/15" id="dual-gateway">
-<div class="max-w-[1360px] mx-auto px-6">
-<div class="flex flex-col gap-3 max-w-3xl mb-12">
-<div class="flex items-center gap-2">
-<span class="px-2.5 py-0.5 rounded-full bg-primary/10 border border-primary/30 text-primary font-label-badge text-[11px] uppercase tracking-widest">COLLABORATION MODEL</span>
-</div>
-<h2 class="font-display-hero text-[32px] md:text-[38px] text-white tracking-wide uppercase">
-            WAYS TO WORK TOGETHER
-          </h2>
-<p class="font-body-md text-on-surface-variant text-[15px]">
-            Bring a research question, a creative challenge, or an early prototype. We can explore the scope and decide together whether a collaboration is a good fit.
-          </p>
-</div>
-<div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-stretch">
-<!-- Card 1: For Clients & Enterprise Partners -->
-<div class="p-8 md:p-10 rounded-3xl bg-surface-container-low/90 border border-primary/30 shadow-[0_10px_35px_rgba(0,0,0,0.7)] flex flex-col justify-between relative overflow-hidden group">
-<div class="absolute top-0 right-0 w-64 h-64 bg-primary-container/10 blur-[90px] pointer-events-none rounded-full"></div>
-<div>
-<div class="flex items-center justify-between mb-4">
-<span class="px-3 py-1 rounded-full bg-primary-container/20 border border-primary-container/40 text-primary-container font-label-badge text-[10px] font-bold uppercase tracking-wider">
-                  PROJECT PARTNERS
-                </span>
-<span class="material-symbols-outlined text-primary-container text-[24px]">lightbulb</span>
-</div>
-<h3 class="font-display-hero text-[24px] md:text-[28px] text-white uppercase mb-2">
-                Collaborate on a Project
-              </h3>
-<p class="font-body-md text-on-surface-variant text-[14px] mb-6">
-                Work with the collective to investigate an idea, test a direction, or develop a creative technology project.
-              </p>
-<!-- Client Pillars -->
-<div class="flex flex-col gap-3.5 mb-8">
-<div class="p-3.5 rounded-xl bg-surface-container-lowest border border-outline-variant/30 flex items-start gap-3">
-<span class="material-symbols-outlined text-primary text-[20px] mt-0.5">explore</span>
-<div class="flex flex-col">
-<span class="font-label-code text-[13px] text-white font-semibold">Research &amp; Discovery</span>
-<span class="font-body-sm text-[12px] text-on-surface-variant">Frame the question, context and constraints before deciding what to make.</span>
-</div>
-</div>
-<div class="p-3.5 rounded-xl bg-surface-container-lowest border border-outline-variant/30 flex items-start gap-3">
-<span class="material-symbols-outlined text-primary text-[20px] mt-0.5">gavel</span>
-<div class="flex flex-col">
-<span class="font-label-code text-[13px] text-white font-semibold">Prototyping &amp; Testing</span>
-<span class="font-body-sm text-[12px] text-on-surface-variant">Build small, working experiments to learn which directions are promising.</span>
-</div>
-</div>
-<div class="p-3.5 rounded-xl bg-surface-container-lowest border border-outline-variant/30 flex items-start gap-3">
-<span class="material-symbols-outlined text-primary text-[20px] mt-0.5">copyright</span>
-<div class="flex flex-col">
-<span class="font-label-code text-[13px] text-white font-semibold">Development &amp; Handoff</span>
-<span class="font-body-sm text-[12px] text-on-surface-variant">Turn validated experiments into useful tools, software, spatial media or other creative outcomes.</span>
-</div>
-</div>
-</div>
-</div>
-<div class="pt-4 border-t border-outline-variant/20 flex flex-col sm:flex-row items-center gap-4">
-<a class="w-full sm:w-auto px-6 py-3.5 rounded-xl bg-primary-container text-on-primary-container font-display-hero text-[13px] font-bold uppercase tracking-wider flex items-center justify-center gap-2 shadow-[0_0_20px_rgba(251,191,36,0.3)] hover:brightness-110 active:scale-95 transition-all" href="/project-enquiry/">
-<span class="material-symbols-outlined text-[18px]">shopping_cart_checkout</span>
-<span>Discuss a Project</span>
-</a>
-<span class="font-label-code text-[11px] text-on-surface-variant">Project enquiries by email</span>
-</div>
-</div>
-<!-- Card 2: For Elite Specialists & Consultants -->
-<div class="p-8 md:p-10 rounded-3xl bg-surface-container-low/90 border border-secondary/40 shadow-[0_10px_35px_rgba(0,0,0,0.7)] flex flex-col justify-between relative overflow-hidden group">
-<div class="absolute top-0 right-0 w-64 h-64 bg-secondary-container/15 blur-[90px] pointer-events-none rounded-full"></div>
-<div>
-<div class="flex items-center justify-between mb-4">
-<span class="px-3 py-1 rounded-full bg-secondary-container/30 border border-secondary/40 text-secondary font-label-badge text-[10px] font-bold uppercase tracking-wider">
-                  CREATIVE COLLABORATORS
-                </span>
-<span class="material-symbols-outlined text-secondary text-[24px]">verified</span>
-</div>
-<h3 class="font-display-hero text-[24px] md:text-[28px] text-white uppercase mb-2">
-                For Creative Collaborators
-              </h3>
-<p class="font-body-md text-on-surface-variant text-[14px] mb-4">
-                Explore opportunities to work with the collective across research, design, engineering and creative practice.
-              </p>
-<!-- STRICT REQUIREMENT CALLOUT (Prominently Highlighted) -->
-<div class="p-4 rounded-xl bg-surface-container-lowest border-2 border-secondary/60 mb-5 relative shadow-inner">
-<div class="flex items-center gap-2 text-secondary font-label-badge text-[11px] uppercase tracking-wider font-bold mb-1.5">
-<span class="material-symbols-outlined text-[16px] text-secondary">security</span>
-<span>SHARE YOUR PRACTICE</span>
-</div>
-<p class="font-body-sm text-[12px] text-white/90 leading-relaxed font-medium">
-                  Tell us about your practice, interests and relevant work. We will follow up by email if there is a useful next step.
-                </p>
-</div>
-<!-- Consultant Benefits -->
-<div class="grid grid-cols-2 gap-3 mb-6">
-<div class="p-3 rounded-xl bg-surface-container-lowest border border-outline-variant/30 flex flex-col">
-<span class="font-label-code text-[11px] text-secondary uppercase font-semibold">Interdisciplinary Work</span>
-<span class="font-body-sm text-[11px] text-on-surface-variant mt-1">Bring different perspectives together around a shared question.</span>
-</div>
-<div class="p-3 rounded-xl bg-surface-container-lowest border border-outline-variant/30 flex flex-col">
-<span class="font-label-code text-[11px] text-secondary uppercase font-semibold">Shared Prototyping</span>
-<span class="font-body-sm text-[11px] text-on-surface-variant mt-1">Explore ideas through practical, collaborative experiments.</span>
-</div>
-</div>
-</div>
-<div class="pt-4 border-t border-outline-variant/20 flex flex-col sm:flex-row items-center gap-4">
-<a class="w-full sm:w-auto px-6 py-3.5 rounded-xl bg-secondary-container text-on-secondary-container border border-secondary/50 font-display-hero text-[13px] font-bold uppercase tracking-wider flex items-center justify-center gap-2 shadow-[0_0_20px_rgba(87,27,193,0.35)] hover:brightness-110 active:scale-95 transition-all" href="/collaboration-enquiry/">
-<span class="material-symbols-outlined text-[18px]">verified</span>
-<span>Start a Collaboration Enquiry</span>
-</a>
-</div>
-</div>
-</div>
-</div>
-</section>
-<!-- 2. CORE CAPABILITIES FRAMEWORK -->
-<section class="max-w-[1360px] mx-auto px-6 py-24" id="capabilities">
-<div class="flex flex-col gap-3 max-w-3xl mb-14">
-<div class="flex items-center gap-2">
-<div class="w-8 h-8 rounded-lg bg-surface-container-high border border-primary/30 flex items-center justify-center text-primary">
-<span class="material-symbols-outlined text-[18px]">schema</span>
-</div>
-<span class="font-label-code text-label-code text-secondary tracking-widest uppercase">EPINOIA R&amp;D FRAMEWORK</span>
-</div>
-<h2 class="font-display-hero text-[30px] md:text-[36px] text-white tracking-wide uppercase">
-          RESEARCH · DESIGN · DEVELOPMENT
-        </h2>
-<p class="font-body-lg text-on-surface-variant text-[15px]">
-          We connect research, design and engineering to explore questions at the edges of technology and creative practice.
+
+          <div class="hero-cta-row">
+            <a href="#atelier" class="btn-gold">Enter 3D Atelier</a>
+            <a href="#collection" class="btn-outline">Explore Collection</a>
+          </div>
+
+          <dl class="hero-metrics">
+            <div>
+              <dt>Precious Metals</dt>
+              <dd>18K Gold · 950 Platinum</dd>
+            </div>
+            <div>
+              <dt>Optics Engine</dt>
+              <dd>PBR Dispersion · 360° Orbit</dd>
+            </div>
+            <div>
+              <dt>Delivery</dt>
+              <dd>Insured Vault Courier</dd>
+            </div>
+          </dl>
+        </div>
+
+        <!-- Interactive 3D Hero Viewport -->
+        <div class="hero-stage-card">
+          <div class="stage-topbar">
+            <div class="stage-piece-meta">
+              <span class="pill-gold" id="hero-piece-category">Pendants</span>
+              <strong id="hero-piece-name">Solaris Teardrop Pendant</strong>
+            </div>
+            <button type="button" class="stage-icon-btn" id="hero-toggle-rotate">
+              Pause Rotation
+            </button>
+          </div>
+
+          <div
+            class="webgl-container hero-canvas-wrap"
+            id="hero-stage"
+            role="img"
+            aria-label="Interactive 3D view of featured jewelry piece. Drag to rotate, scroll to zoom."
+          >
+            <div class="stage-hint" aria-hidden="true">
+              <span>Drag to orbit 360°</span>
+            </div>
+          </div>
+
+          <div class="hero-stage-footer">
+            <div class="hero-switcher" id="hero-switcher" role="group" aria-label="Switch featured 3D piece"></div>
+            <button type="button" class="btn-link-gold" id="hero-customize-current">
+              Configure in Studio →
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PURCHASE ASSURANCES STRIP -->
+    <section class="assurance-strip" aria-label="Atelier purchase assurances">
+      <div class="assurance-inner">
+        <div class="assurance-item">
+          <span class="assurance-icon" aria-hidden="true">◆</span>
+          <div>
+            <strong>GIA-Certified Stones</strong>
+            <span>Every center stone ships with its original grading report.</span>
+          </div>
+        </div>
+        <div class="assurance-item">
+          <span class="assurance-icon" aria-hidden="true">◇</span>
+          <div>
+            <strong>Insured Vault Delivery</strong>
+            <span>Sealed, tracked, and fully insured to your door worldwide.</span>
+          </div>
+        </div>
+        <div class="assurance-item">
+          <span class="assurance-icon" aria-hidden="true">✦</span>
+          <div>
+            <strong>Lifetime Atelier Care</strong>
+            <span>Complimentary cleaning, prong inspection, and re-polishing.</span>
+          </div>
+        </div>
+        <div class="assurance-item">
+          <span class="assurance-icon" aria-hidden="true">❖</span>
+          <div>
+            <strong>Private 3D Consultation</strong>
+            <span>Commission bespoke pieces with a CAD render within 48 hours.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- COLLECTION GRID -->
+    <section class="section collection-section" id="collection" aria-labelledby="collection-heading">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Curated Creations</p>
+          <h2 id="collection-heading" class="section-title">The Atelier Collection</h2>
+        </div>
+
+        <div class="filter-bar" id="collection-filter-bar" role="group" aria-label="Filter jewelry by category"></div>
+      </div>
+
+      <div class="product-grid" id="product-grid" aria-live="polite">
+        <!-- Populated dynamically from src/data/products.js with baked PBR 3D studio renders -->
+      </div>
+    </section>
+
+    <!-- INTERACTIVE 3D ATELIER CONFIGURATOR -->
+    <section class="section atelier-section" id="atelier" aria-labelledby="atelier-heading">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Live Material &amp; Gemstone Configurator</p>
+          <h2 id="atelier-heading" class="section-title">3D Bespoke Atelier</h2>
+        </div>
+        <p class="section-note">
+          Customize precious metal, center stone dispersion, length, and studio lighting in real time.
         </p>
-</div>
-<!-- Bento Grid for 3 Core Capabilities -->
-<div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-<div class="p-8 rounded-2xl bg-surface-container-low/80 border border-outline-variant/25 flex flex-col justify-between shadow-xl">
-<div class="flex flex-col gap-4">
-<div class="w-12 h-12 rounded-xl bg-surface-container-high border border-secondary/30 flex items-center justify-center shadow-[0_0_16px_rgba(208,188,255,0.2)]">
-<span class="material-symbols-outlined text-secondary text-[26px]">psychology</span>
-</div>
-<h3 class="font-display-hero text-[19px] text-white uppercase">Research &amp; Discovery</h3>
-<p class="font-body-sm text-on-surface-variant leading-relaxed">
-              Investigate emerging ideas, user needs and technical constraints to find a useful direction for further work.
-            </p>
-</div>
-<div class="pt-8 flex flex-col gap-2">
-<div class="p-3 rounded-xl bg-surface-container-lowest font-label-code text-[12px] text-secondary flex items-center justify-between">
-<span>OPEN QUESTIONS</span>
-<span class="text-white font-semibold">PROBLEM FRAMING</span>
-</div>
-<div class="p-3 rounded-xl bg-surface-container-lowest font-label-code text-[12px] text-tertiary flex items-center justify-between">
-<span>RESEARCH NOTES</span>
-<span class="text-white font-semibold">NEXT STEPS</span>
-</div>
-</div>
-</div>
-<div class="p-8 rounded-2xl bg-surface-container-low/80 border border-primary/25 flex flex-col justify-between shadow-xl">
-<div class="flex flex-col gap-4">
-<div class="w-12 h-12 rounded-xl bg-surface-container-high border border-primary-container/30 flex items-center justify-center shadow-[0_0_16px_rgba(251,191,36,0.2)]">
-<span class="material-symbols-outlined text-primary-container text-[26px]">fact_check</span>
-</div>
-<h3 class="font-display-hero text-[19px] text-white uppercase">Creative Prototyping</h3>
-<p class="font-body-sm text-on-surface-variant leading-relaxed">
-              Make ideas tangible with small experiments, prototypes and visual studies that reveal what works.
-            </p>
-</div>
-<div class="pt-8 flex flex-col gap-2">
-<div class="p-3 rounded-xl bg-surface-container-lowest font-label-code text-[12px] text-primary flex items-center justify-between">
-<span>TEST AND LEARN</span>
-<span class="text-white font-semibold">ITERATIVE</span>
-</div>
-<div class="p-3 rounded-xl bg-surface-container-lowest font-label-code text-[12px] text-tertiary-container flex items-center justify-between">
-<span>DOCUMENTED</span>
-<span class="text-white font-semibold">CLEAR HANDOFF</span>
-</div>
-</div>
-</div>
-<div class="p-8 rounded-2xl bg-surface-container-low/80 border border-outline-variant/25 flex flex-col justify-between shadow-xl">
-<div class="flex flex-col gap-4">
-<div class="w-12 h-12 rounded-xl bg-surface-container-high border border-tertiary-container/30 flex items-center justify-center shadow-[0_0_16px_rgba(79,217,248,0.2)]">
-<span class="material-symbols-outlined text-tertiary-container text-[26px]">view_timeline</span>
-</div>
-<h3 class="font-display-hero text-[19px] text-white uppercase">Software &amp; Spatial Media</h3>
-<p class="font-body-sm text-on-surface-variant leading-relaxed">
-              Explore creative software, interactive systems and 3D or spatial media through research and development.
-            </p>
-</div>
-<div class="pt-8 flex flex-col gap-2">
-<div class="p-3 rounded-xl bg-surface-container-lowest font-label-code text-[12px] text-tertiary flex items-center justify-between">
-<span>PROJECT STAGES</span>
-<span class="text-white font-semibold">LOCAL PREVIEW</span>
-</div>
-<div class="p-3 rounded-xl bg-surface-container-lowest font-label-code text-[12px] text-secondary flex items-center justify-between">
-<span>WORKING PROTOTYPES</span>
-<span class="text-white font-semibold">SHARED PRACTICE</span>
-</div>
-</div>
-</div>
-</div>
-</section>
-<!-- 3. INTERACTIVE PROJECT PLANNER & SPRINT COMPILER -->
-<section class="w-full bg-surface-container-lowest/80 py-24 border-y border-outline-variant/20" id="planner-section">
-<div class="max-w-[1360px] mx-auto px-6">
-<div class="flex flex-col gap-3 max-w-3xl mb-12">
-<div class="flex items-center gap-2">
-<div class="w-8 h-8 rounded-lg bg-surface-container-high border border-primary/30 flex items-center justify-center text-primary">
-<span class="material-symbols-outlined text-[18px]">calendar_month</span>
-</div>
-<span class="font-label-code text-label-code text-primary uppercase">PROJECT BRIEF BUILDER</span>
-</div>
-<h2 class="font-display-hero text-[30px] md:text-[36px] text-white uppercase tracking-wide">
-            INTERACTIVE PROJECT PLANNER
-          </h2>
-<p class="font-body-md text-on-surface-variant">
-            Choose a project stage to preview a lightweight brief. The example stays in your browser until you decide to copy or email it.
+      </div>
+
+      <div class="atelier-shell">
+        <!-- Left: Full Interactive 3D Viewport -->
+        <div class="atelier-viewport-panel">
+          <div class="viewport-toolbar" role="toolbar" aria-label="3D viewport camera controls">
+            <div class="toolbar-group">
+              <button type="button" class="vp-btn is-active" data-view="hero">Overview</button>
+              <button type="button" class="vp-btn" data-view="macro">Macro Loupe</button>
+              <button type="button" class="vp-btn" data-view="profile">Profile</button>
+            </div>
+            <div class="toolbar-group">
+              <button type="button" class="vp-btn" id="atelier-toggle-rotate">Pause Rotation</button>
+            </div>
+          </div>
+
+          <div
+            class="webgl-container atelier-canvas-wrap"
+            id="atelier-stage"
+            role="img"
+            aria-label="Interactive 3D jewelry configurator viewport"
+          ></div>
+
+          <div class="lighting-bar" role="group" aria-label="Studio lighting environment">
+            <span class="lighting-label">Lighting</span>
+            <div class="lighting-pills" id="lighting-pills"></div>
+          </div>
+        </div>
+
+        <!-- Right: Live Customization Controls -->
+        <div class="atelier-controls-panel">
+          <div class="piece-selector-row">
+            <label for="atelier-product-select" class="control-label">Select Silhouette</label>
+            <select id="atelier-product-select" class="luxury-select"></select>
+          </div>
+
+          <div class="atelier-header-block">
+            <div class="atelier-title-row">
+              <h3 id="atelier-piece-name" class="atelier-piece-name">Solaris Teardrop Pendant</h3>
+              <span id="atelier-piece-price" class="atelier-piece-price">$2,450</span>
+            </div>
+            <p id="atelier-price-breakdown" class="atelier-price-breakdown"></p>
+            <p id="atelier-piece-subtitle" class="atelier-piece-subtitle"></p>
+            <p id="atelier-piece-desc" class="atelier-piece-desc"></p>
+          </div>
+
+          <!-- Metal Swatches -->
+          <div class="control-group">
+            <div class="control-head">
+              <span class="control-label">Precious Metal</span>
+              <span class="control-value" id="selected-metal-label">18K Champagne Gold</span>
+            </div>
+            <div class="swatch-row" id="metal-swatches" role="group" aria-label="Choose precious metal"></div>
+          </div>
+
+          <!-- Gemstone Swatches -->
+          <div class="control-group">
+            <div class="control-head">
+              <span class="control-label">Center Stone</span>
+              <span class="control-value" id="selected-gem-label">D-Flawless Diamond</span>
+            </div>
+            <div class="swatch-row" id="gem-swatches" role="group" aria-label="Choose center gemstone"></div>
+          </div>
+
+          <!-- Size / Chain Length -->
+          <div class="control-group">
+            <div class="control-head">
+              <span class="control-label" id="size-group-label">Chain Length</span>
+              <span class="control-value" id="selected-size-label">45 cm</span>
+            </div>
+            <div class="size-row" id="size-options" role="group" aria-label="Choose size or length"></div>
+          </div>
+
+          <!-- Optional Bespoke Engraving -->
+          <div class="control-group">
+            <label for="engraving-input" class="control-label">
+              Micro-Engraving <span class="muted" id="engraving-fee-label">(+$95 · up to 16 chars)</span>
+            </label>
+            <input
+              type="text"
+              id="engraving-input"
+              class="luxury-input"
+              maxlength="16"
+              placeholder="e.g. A ♥ M · 2026"
+              autocomplete="off"
+            />
+          </div>
+
+          <!-- Specifications Strip -->
+          <dl class="spec-grid" id="atelier-specs"></dl>
+
+          <div class="atelier-action-row">
+            <button type="button" class="btn-gold btn-full" id="atelier-add-to-bag">
+              Add Bespoke Piece to Bag
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SAVOIR-FAIRE / ARCHITECTURE STRIP -->
+    <section class="section craft-section" id="craft" aria-labelledby="craft-heading">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Atelier Standards</p>
+          <h2 id="craft-heading" class="section-title">Savoir-Faire &amp; Optical Precision</h2>
+        </div>
+      </div>
+
+      <div class="craft-grid">
+        <article class="craft-card">
+          <span class="craft-num">01</span>
+          <h3>Lost-Wax &amp; CAD Ready</h3>
+          <p>
+            Swap in your own studio <code>.glb</code> jewelry scans inside <code>src/data/products.js</code> or
+            customize the built-in procedural meshes for pendants, cuffs, tennis bracelets, and rings.
           </p>
-</div>
-<div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-<!-- Left Phase Selectors (5 cols) -->
-<div class="lg:col-span-5 flex flex-col gap-4">
-<div class="phase-card active p-6 rounded-2xl bg-surface-container-high/90 border border-primary/40 hover:bg-surface-bright cursor-pointer shadow-lg transition-all" onclick="selectPhase(1, this)">
-<div class="flex items-start justify-between gap-4">
-<div class="flex items-center gap-3">
-<div class="w-10 h-10 rounded-xl bg-primary-container text-on-primary-container flex items-center justify-center shadow-[0_0_12px_rgba(251,191,36,0.4)]">
-<span class="material-symbols-outlined text-[20px]">explore</span>
-</div>
-<div>
-<h3 class="font-display-hero text-[15px] font-bold text-primary">Phase 01: Research &amp; Discovery</h3>
-<span class="font-label-code text-[11px] text-on-surface-variant">STAGE 01 · FRAME THE QUESTION</span>
-</div>
-</div>
-<span class="material-symbols-outlined text-primary-container">check_circle</span>
-</div>
-<p class="font-body-sm text-[13px] text-on-surface-variant mt-3 leading-relaxed">
-                Clarify the question, context, intended audience and practical constraints.
-              </p>
-</div>
-<div class="phase-card p-6 rounded-2xl bg-surface-container-low/70 border border-outline-variant/30 hover:bg-surface-container-high cursor-pointer shadow-lg transition-all" onclick="selectPhase(2, this)">
-<div class="flex items-start justify-between gap-4">
-<div class="flex items-center gap-3">
-<div class="w-10 h-10 rounded-xl bg-tertiary-container/30 text-tertiary flex items-center justify-center">
-<span class="material-symbols-outlined text-[20px]">view_in_ar</span>
-</div>
-<div>
-<h3 class="font-display-hero text-[15px] font-bold text-white">Phase 02: Prototype &amp; Test</h3>
-<span class="font-label-code text-[11px] text-on-surface-variant">STAGE 02 · TEST A DIRECTION</span>
-</div>
-</div>
-<span class="material-symbols-outlined text-tertiary">pending</span>
-</div>
-<p class="font-body-sm text-[13px] text-on-surface-variant mt-3 leading-relaxed">
-                Create a focused experiment, visual study or working prototype to test a direction.
-              </p>
-</div>
-<div class="phase-card p-6 rounded-2xl bg-surface-container-low/70 border border-outline-variant/30 hover:bg-surface-container-high cursor-pointer shadow-lg transition-all" onclick="selectPhase(3, this)">
-<div class="flex items-start justify-between gap-4">
-<div class="flex items-center gap-3">
-<div class="w-10 h-10 rounded-xl bg-secondary-container/40 text-secondary flex items-center justify-center">
-<span class="material-symbols-outlined text-[20px]">diamond</span>
-</div>
-<div>
-<h3 class="font-display-hero text-[15px] font-bold text-white">Phase 03: Develop &amp; Share</h3>
-<span class="font-label-code text-[11px] text-on-surface-variant">STAGE 03 · DEVELOP &amp; SHARE</span>
-</div>
-</div>
-<span class="material-symbols-outlined text-secondary">verified</span>
-</div>
-<p class="font-body-sm text-[13px] text-on-surface-variant mt-3 leading-relaxed">
-                Refine the outcome, document decisions, and share useful assets or next steps.
-              </p>
-</div>
-</div>
-<!-- Right Terminal / Planner HUD (7 cols) -->
-<div class="lg:col-span-7 rounded-2xl bg-surface-container-lowest border border-primary/20 shadow-[0_12px_40px_rgba(0,0,0,0.9)] overflow-hidden">
-<div class="flex items-center justify-between px-5 py-3.5 bg-surface-container-high/60 border-b border-outline-variant/20 backdrop-blur-md">
-<div class="flex items-center gap-2">
-<span class="w-3 h-3 rounded-full bg-error"></span>
-<span class="w-3 h-3 rounded-full bg-primary-container"></span>
-<span class="w-3 h-3 rounded-full bg-tertiary-container"></span>
-<span class="font-label-code text-label-code text-on-surface-variant ml-2">epinoia_project_planner.config.json</span>
-</div>
-<div class="flex items-center gap-3 font-label-code text-label-code text-on-surface-variant">
-<span class="text-tertiary">PROJECT BRIEF</span>
-<span class="text-primary">LOCAL PREVIEW</span>
-</div>
-</div>
-<!-- Gantt Matrix Visualizer Strip inside Terminal -->
-<div class="p-6 bg-surface-container-low/40 border-b border-outline-variant/20 flex items-center justify-between"><span class="font-label-code text-xs text-secondary tracking-[0.2em] uppercase">EXAMPLE PROJECT BRIEF</span><span class="font-label-badge text-[10px] text-on-surface-variant">LOCAL PREVIEW</span></div>
-<!-- Terminal code content -->
-<div class="p-6 font-label-code text-[12px] leading-relaxed text-on-surface overflow-x-auto" id="planner-code-body">
-<div class="text-on-surface-variant/60">// Example project brief · local preview only</div>
-<div class="text-secondary">{</div>
-<div class="pl-4"><span class="text-primary">"collective_project"</span>: <span class="text-primary-container">"New_Creative_R&D_Project"</span>,</div>
-<div class="pl-4"><span class="text-primary">"current_phase"</span>: <span class="text-tertiary">"01_RESEARCH_AND_DISCOVERY"</span>,</div>
-<div class="pl-4"><span class="text-primary">"collaboration_mode"</span>: <span class="text-on-surface">"Defined together"</span>,</div>
-<div class="pl-4"><span class="text-primary">"status"</span>: <span class="text-tertiary-container">"Draft"</span>,</div>
-<div class="pl-4"><span class="text-primary">"milestones"</span>: [</div>
-<div class="pl-8">{ <span class="text-tertiary">"gate"</span>: 1, <span class="text-primary">"item"</span>: <span class="text-primary-container">"Technical &amp; Creative Scoping"</span>, <span class="text-primary">"status"</span>: <span class="text-tertiary">"READY"</span> },</div>
-<div class="pl-8">{ <span class="text-tertiary">"gate"</span>: 2, <span class="text-primary">"item"</span>: <span class="text-primary-container">"Working Prototype"</span>, <span class="text-primary">"status"</span>: <span class="text-primary">"IN_PROGRESS"</span> },</div>
-<div class="pl-8">{ <span class="text-tertiary">"gate"</span>: 3, <span class="text-primary">"item"</span>: <span class="text-primary-container">"Documented Handoff"</span>, <span class="text-primary">"status"</span>: <span class="text-secondary">"PENDING"</span> }</div>
-<div class="pl-4">]</div>
-<div class="text-secondary">}</div>
-</div>
-<!-- Console Status Footer -->
-<div class="px-6 py-3 bg-surface-container-high/40 border-t border-outline-variant/20 flex items-center justify-between font-label-code text-label-code text-on-surface-variant">
-<span class="flex items-center gap-1.5" id="planner-status"><span class="w-2 h-2 rounded-full bg-primary-container"></span>BRIEF PREVIEW · LOCAL ONLY</span>
-<div class="flex items-center gap-2"><button class="px-3 py-1 rounded bg-surface-container-high text-primary font-semibold hover:brightness-110 transition-all" type="button" onclick="copyPlannerBrief()">Copy Brief</button><button class="px-3 py-1 rounded bg-primary-container text-on-primary-container font-semibold hover:brightness-110 transition-all" type="button" onclick="runPlannerSimulation()">Update Local Preview</button></div>
-</div>
-</div>
-</div>
-</div>
-</section>
-<!-- 4. THE HORIZON VAULT & ARTISAN ATELIER COMMISSIONS -->
-<section class="max-w-[1360px] mx-auto px-6 py-24" id="vault-section">
-<div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14">
-<div class="flex flex-col gap-3">
-<div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-surface-container-high border border-primary/20 w-fit font-label-badge text-[11px] text-primary uppercase">
-<span class="material-symbols-outlined text-[14px]">diamond</span>
-<span>AREAS OF PRACTICE</span>
-</div>
-<h2 class="font-display-hero text-[30px] md:text-[36px] text-white uppercase tracking-wide">
-            FOCUS AREAS &amp; CREATIVE EXPERIMENTS
-          </h2>
-<p class="font-body-lg text-on-surface-variant max-w-2xl text-[15px]">
-            Explore the areas where research, design and engineering meet. These are fields of practice, not fixed packages or price lists.
+        </article>
+        <article class="craft-card">
+          <span class="craft-num">02</span>
+          <h3>Physically Based Fire</h3>
+          <p>
+            Calibrated indices of refraction (IOR 2.417 for diamond), chromatic dispersion, and studio PMREM
+            softbox reflections render metallic polish and pavilion sparkle natively in WebGL.
           </p>
-</div>
-<div class="flex items-center gap-3 shrink-0">
-<a class="px-4 py-2.5 rounded-xl bg-primary-container text-on-primary-container font-display-hero text-[12px] font-bold tracking-wider flex items-center gap-2 shadow-[0_0_16px_rgba(251,191,36,0.3)] transition-all" href="/project-enquiry/">
-<span class="material-symbols-outlined text-[18px]">calendar_month</span>
-<span>Start a Conversation</span>
-</a>
-</div>
-</div>
-<!-- 4 Vault Product Cards (Grid) -->
-<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-<!-- Product 1: R&D Consultancy Sprint -->
-<div class="p-6 rounded-2xl bg-surface-container-low/80 border border-primary/30 flex flex-col justify-between shadow-xl relative group hover:bg-surface-container-high/80 transition-all">
-<div class="flex flex-col gap-4">
-<div class="flex items-center justify-between">
-<span class="px-2.5 py-1 rounded-full bg-primary-container/20 text-primary-container font-label-badge text-[10px] font-bold uppercase">AI &amp; Software</span>
-<span class="material-symbols-outlined text-primary-container text-[20px]">psychology</span>
-</div>
-<div class="flex flex-col">
-<h3 class="font-display-hero text-[16px] font-bold text-white">AI &amp; Creative Software</h3>
-<div class="flex items-baseline gap-2 mt-1">
-<span class="font-display-hero text-[26px] font-bold text-primary">RESEARCH</span>
-<span class="font-label-code text-body-sm text-on-surface-variant">Explore</span>
-</div>
-</div>
-<p class="font-body-sm text-on-surface-variant text-[13px]">
-              Explore how intelligent systems and creative software can open new ways to work, think and make.
-            </p>
-<ul class="flex flex-col gap-2 font-body-sm text-body-sm text-on-surface pt-2">
-<li class="flex items-center gap-2 text-on-surface-variant text-[12px]">
-<span class="material-symbols-outlined text-primary text-[15px]">check_circle</span>
-<span>Research &amp; problem framing</span>
-</li>
-<li class="flex items-center gap-2 text-on-surface-variant text-[12px]">
-<span class="material-symbols-outlined text-primary text-[15px]">check_circle</span>
-<span>Prototyping &amp; exploration</span>
-</li>
-<li class="flex items-center gap-2 text-on-surface-variant text-[12px]">
-<span class="material-symbols-outlined text-primary text-[15px]">check_circle</span>
-<span>Development &amp; documentation</span>
-</li>
-</ul>
-</div>
-<div class="pt-6 flex flex-col gap-2">
-<a class="w-full py-2.5 rounded-xl bg-primary-container text-on-primary-container font-display-hero text-[12px] font-bold uppercase tracking-wider flex items-center justify-center gap-2 shadow-[0_0_14px_rgba(251,191,36,0.3)] hover:brightness-110 transition-all" href="/project-enquiry/">
-<span class="material-symbols-outlined text-[16px]">lightbulb</span>
-<span>Discuss a Project</span>
-</a>
-</div>
-</div>
-<!-- Product 2: Spatial Media Studies Pendant -->
-<div class="p-6 rounded-2xl bg-surface-container-low/80 border border-outline-variant/30 flex flex-col justify-between shadow-xl relative group hover:bg-surface-container-high/80 transition-all">
-<div class="flex flex-col gap-4">
-<div class="flex items-center justify-between">
-<span class="px-2.5 py-1 rounded-full bg-secondary-container/30 text-secondary font-label-badge text-[10px] font-bold uppercase">3D &amp; Spatial Media</span>
-<span class="material-symbols-outlined text-secondary text-[20px]">save_as</span>
-</div>
-<div class="w-full h-36 rounded-xl bg-surface-container-lowest overflow-hidden relative border border-outline-variant/20 shadow-inner">
-<div class="w-full h-full bg-cover bg-center group-hover:scale-105 transition-transform duration-500" style="background-image: url(&quot;https://lh3.googleusercontent.com/aida-public/AB6AXuDizR_MMys971Z9CUo3UzPBHIqeW_z44aZGee5ckViZEoQ6Bjmq7fOfLTo3mfMAhDYbGSmt05tdSjh-kM2payH7XXzSSaSbw5bV53ICjRihxSvek_WuP8ech3dYLKnQ7rUXHzHg6lmUOKuqU4Yl8D2Uujsn_RG2p1SasplLcZxA-58fUq2tZ9IGXQmNAGheZAjt6ZK7yO6kcAHflWAVlqb7L28HtrXMvBKVeWLXWSyP&quot;);"></div>
-<div class="absolute bottom-2 left-2 px-2 py-0.5 rounded bg-surface/80 backdrop-blur-sm font-label-badge text-[9px] text-tertiary">VISUAL STUDY</div>
-</div>
-<div class="flex flex-col">
-<h3 class="font-display-hero text-[16px] font-bold text-white">Spatial Media Studies</h3>
-<div class="flex items-baseline gap-2 mt-1">
-<span class="font-display-hero text-[26px] font-bold text-secondary">SPATIAL</span>
-<span class="font-label-code text-body-sm text-on-surface-variant">Interactive 3D</span>
-</div>
-</div>
-<p class="font-body-sm text-on-surface-variant text-[13px]">
-              Explore interactive 3D, spatial interfaces and visual simulations as areas for research and prototyping.
-            </p>
-</div>
-<div class="pt-6 flex flex-col gap-2">
-<button class="w-full py-2.5 rounded-xl bg-secondary-container text-on-secondary-container font-display-hero text-[12px] font-bold uppercase tracking-wider flex items-center justify-center gap-2 shadow-[0_0_14px_rgba(87,27,193,0.4)] hover:brightness-110 transition-all">
-<span class="material-symbols-outlined text-[16px]">shopping_bag</span>
-<span>Explore This Field</span>
-</button>
-</div>
-</div>
-<!-- Product 3: Digital Craft Experiments Pendant -->
-<div class="p-6 rounded-2xl bg-surface-container-low/80 border border-outline-variant/30 flex flex-col justify-between shadow-xl relative group hover:bg-surface-container-high/80 transition-all">
-<div class="flex flex-col gap-4">
-<div class="flex items-center justify-between">
-<span class="px-2.5 py-1 rounded-full bg-primary/20 text-primary font-label-badge text-[10px] font-bold uppercase">Digital Craft</span>
-<span class="material-symbols-outlined text-primary text-[20px]">flare</span>
-</div>
-<div class="w-full h-36 rounded-xl bg-surface-container-lowest overflow-hidden relative border border-outline-variant/20 shadow-inner">
-<div class="w-full h-full bg-cover bg-center group-hover:scale-105 transition-transform duration-500" style="background-image: url(&quot;https://lh3.googleusercontent.com/aida-public/AB6AXuAV2pPpET87OzLc3Dq_jbFZSjG3QKHvCbYOqdxAEcVYYqjH5l2Tw9f_ISZfnlnVN5Avly3_I7Zp-RzA1T9KAzWtLQdbF4Um9em80l29kW9lPA5TUwnD2G6N4nbfS1whuPNj8P6OF_-JRzajZp0d5gsKieEAV-Zc2SHAe44x34rfNAh__EZ7Cjkb0zhr3YwFecovTxOv4C2qo2xQqB1E_VLITKeBFkaolQyEsGJS500B&quot;);"></div>
-<div class="absolute bottom-2 left-2 px-2 py-0.5 rounded bg-surface/80 backdrop-blur-sm font-label-badge text-[9px] text-primary">CREATIVE PRACTICE</div>
-</div>
-<div class="flex flex-col">
-<h3 class="font-display-hero text-[16px] font-bold text-white">Digital Craft Experiments</h3>
-<div class="flex items-baseline gap-2 mt-1">
-<span class="font-display-hero text-[26px] font-bold text-primary">CRAFT</span>
-<span class="font-label-code text-body-sm text-on-surface-variant">Design + Making</span>
-</div>
-</div>
-<p class="font-body-sm text-on-surface-variant text-[13px]">
-              Investigate how digital techniques and hands-on making can inform one another.
-            </p>
-</div>
-<div class="pt-6 flex flex-col gap-2">
-<button class="w-full py-2.5 rounded-xl bg-primary-container text-on-primary-container font-display-hero text-[12px] font-bold uppercase tracking-wider flex items-center justify-center gap-2 shadow-[0_0_14px_rgba(251,191,36,0.3)] hover:brightness-110 transition-all">
-<span class="material-symbols-outlined text-[16px]">shopping_bag</span>
-<span>Explore This Field</span>
-</button>
-</div>
-</div>
-<!-- Product 4: Tools &amp; Experiences Commission -->
-<div class="p-6 rounded-2xl bg-surface-container-low/80 border border-outline-variant/30 flex flex-col justify-between shadow-xl relative group hover:bg-surface-container-high/80 transition-all">
-<div class="flex flex-col gap-4">
-<div class="flex items-center justify-between">
-<span class="px-2.5 py-1 rounded-full bg-tertiary-container/20 text-tertiary font-label-badge text-[10px] font-bold uppercase">Creative Software</span>
-<span class="material-symbols-outlined text-tertiary text-[20px]">movie</span>
-</div>
-<div class="w-full h-36 rounded-xl bg-surface-container-lowest overflow-hidden relative border border-outline-variant/20 shadow-inner">
-<div class="w-full h-full bg-cover bg-center group-hover:scale-105 transition-transform duration-500" style="background-image: url(&quot;https://lh3.googleusercontent.com/aida-public/AB6AXuDh09W5UtsGrX8mdOQ9p2NhhNHfD5V0cYMImS4NOOm913CZVJ43iphYgczrzORCfUkGfif1l1WFzcS60hoAmjNBVvGvdtlZYu9MNM5DAUC6z9KZBGCDhQZX0Ba44vKlLGhZe8A-JwWAGjzAoJfaW7YLdq314y2vWhJN15fDbeRecL7DMxXQm4NdR7DmrCzPo-veL_IR6szJJbbBQInzCkqLjZLjj6jO__dqmJW0v7_n&quot;);"></div>
-<div class="absolute bottom-2 left-2 px-2 py-0.5 rounded bg-surface/80 backdrop-blur-sm font-label-badge text-[9px] text-tertiary">PROTOTYPE-LED</div>
-</div>
-<div class="flex flex-col">
-<h3 class="font-display-hero text-[16px] font-bold text-white">Tools &amp; Experiences</h3>
-<div class="flex items-baseline gap-2 mt-1">
-<span class="font-display-hero text-[26px] font-bold text-tertiary-fixed-dim">DEVELOP</span>
-<span class="font-label-code text-body-sm text-on-surface-variant">From Experiment to Use</span>
-</div>
-</div>
-<p class="font-body-sm text-on-surface-variant text-[13px]">
-              Develop useful software, tools and interactive experiences from validated experiments.
-            </p>
-</div>
-<div class="pt-6 flex flex-col gap-2">
-<button class="w-full py-2.5 rounded-xl bg-tertiary-container text-on-tertiary-container font-display-hero text-[12px] font-bold uppercase tracking-wider flex items-center justify-center gap-2 shadow-[0_0_14px_rgba(79,217,248,0.3)] hover:brightness-110 transition-all">
-<span class="material-symbols-outlined text-[16px]">draw</span>
-<span>Discuss a Project</span>
-</button>
-</div>
-</div>
-</div>
-</section>
-<!-- 5. DUAL ACTION INTERACTIVE INQUIRY TERMINAL AT BOTTOM -->
-<section class="max-w-[1360px] mx-auto px-6 py-24" id="terminal-section">
-<div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-<!-- Left Column: Terminal Form with Tab Switcher -->
-<div class="lg:col-span-8 p-8 md:p-10 rounded-3xl bg-surface-container-low/95 border border-primary/25 shadow-2xl flex flex-col justify-between">
-<div>
-<div class="flex items-center justify-between mb-6 pb-4 border-b border-outline-variant/20">
-<div class="flex items-center gap-2">
-<span class="w-2.5 h-2.5 rounded-full bg-primary-container animate-pulse"></span>
-<span class="font-label-code text-label-code text-primary uppercase">EPI NOIA TRANSMISSION RELAY</span>
-</div>
-<span class="font-label-badge text-label-badge text-on-surface-variant">EMAIL ENQUIRY</span>
-</div>
-<!-- Tab Switcher Header -->
-<div class="flex p-1.5 rounded-2xl bg-surface-container-lowest border border-outline-variant/30 mb-8">
-<button class="flex-1 py-3 px-4 rounded-xl font-display-hero text-[13px] font-bold uppercase tracking-wider flex items-center justify-center gap-2 bg-primary-container text-on-primary-container shadow-md transition-all" id="tab-client-btn" onclick="switchInquiryTab('client')">
-<span class="material-symbols-outlined text-[18px]">business_center</span>
-<span>Project Enquiry</span>
-</button>
-<button class="flex-1 py-3 px-4 rounded-xl font-display-hero text-[13px] font-bold uppercase tracking-wider flex items-center justify-center gap-2 text-on-surface-variant hover:text-white transition-all" id="tab-consultant-btn" onclick="switchInquiryTab('consultant')">
-<span class="material-symbols-outlined text-[18px]">verified</span>
-<span>Collaboration Enquiry</span>
-</button>
-</div>
-<!-- TAB 1: CLIENT FORM -->
-<form class="flex flex-col gap-5" id="form-client" onsubmit="sendInquiry(event, 'project')">
-<div class="flex flex-col gap-1 mb-1">
-<h3 class="font-display-hero text-[22px] text-white uppercase">Project Enquiry</h3>
-<p class="font-body-sm text-[13px] text-on-surface-variant">Tell us what you are exploring, which fields are involved, and what outcome you hope to reach.</p>
-</div>
-<div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-<div class="flex flex-col gap-2">
-<label class="font-label-code text-label-code text-on-surface uppercase">Name / Organization</label>
-<input class="px-4 py-3 rounded-xl bg-surface-container-lowest border border-outline-variant/30 text-on-surface font-label-code text-label-code placeholder:text-on-surface-variant/40 focus:outline-none focus:border-primary shadow-inner" placeholder="Your name or organization" required="" type="text">
-</div>
-<div class="flex flex-col gap-2">
-<label class="font-label-code text-label-code text-on-surface uppercase">Email Address</label>
-<input class="px-4 py-3 rounded-xl bg-surface-container-lowest border border-outline-variant/30 text-on-surface font-label-code text-label-code placeholder:text-on-surface-variant/40 focus:outline-none focus:border-primary shadow-inner" placeholder="you@example.com" required="" type="email">
-</div>
-</div>
-<div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-<div class="flex flex-col gap-2">
-<label class="font-label-code text-label-code text-on-surface uppercase">Area of Interest</label>
-<select class="px-4 py-3 rounded-xl bg-surface-container-lowest border border-outline-variant/30 text-on-surface font-label-code text-label-code focus:outline-none focus:border-primary shadow-inner cursor-pointer">
-<option value="arch">AI &amp; Creative Software</option>
-<option value="systems">3D &amp; Spatial Media</option>
-<option value="physics">Digital Craft</option>
-<option value="animation">Other / Interdisciplinary</option>
-</select>
-</div>
-<div class="flex flex-col gap-2">
-<label class="font-label-code text-label-code text-on-surface uppercase">Project Stage</label>
-<select class="px-4 py-3 rounded-xl bg-surface-container-lowest border border-outline-variant/30 text-on-surface font-label-code text-label-code focus:outline-none focus:border-primary shadow-inner cursor-pointer">
-<option value="t1">Research / discovery</option>
-<option value="t2">Prototype / Experiment</option>
-<option value="t3">Development / Handoff</option>
-</select>
-</div>
-</div>
-<div class="flex flex-col gap-2">
-<label class="font-label-code text-label-code text-on-surface uppercase">Scope Specifications &amp; Target Project Planner</label>
-<textarea class="px-4 py-3 rounded-xl bg-surface-container-lowest border border-outline-variant/30 text-on-surface font-label-code text-label-code placeholder:text-on-surface-variant/40 focus:outline-none focus:border-primary shadow-inner resize-none" placeholder="Describe the question, context, desired outcome, or constraints..." rows="4"></textarea>
-</div>
-<button class="w-full py-4 rounded-xl bg-gradient-to-r from-primary-container via-primary to-primary-container text-on-primary-container font-display-hero text-[13px] font-bold uppercase tracking-wider flex items-center justify-center gap-2 shadow-[0_0_24px_rgba(251,191,36,0.35)] hover:brightness-110 active:scale-[0.99] transition-all" type="submit">
-<span class="material-symbols-outlined text-[18px]">send</span>
-<span>Prepare Project Enquiry</span>
-</button>
-</form>
-<!-- TAB 2: CONSULTANT FACULTY FORM -->
-<form class="hidden flex flex-col gap-5" id="form-consultant" onsubmit="sendInquiry(event, 'collaboration')">
-<div class="flex flex-col gap-1 mb-1">
-<div class="flex items-center gap-2">
-<span class="px-2 py-0.5 rounded bg-secondary-container/40 text-secondary font-label-badge text-[10px] uppercase font-bold">SHARE YOUR PRACTICE</span>
-</div>
-<h3 class="font-display-hero text-[22px] text-white uppercase">Creative Collaboration Enquiry</h3>
-<p class="font-body-sm text-[13px] text-on-surface-variant">Tell us about your practice, interests and relevant work. We welcome thoughtful collaboration across disciplines.</p>
-</div>
-<div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-<div class="flex flex-col gap-2">
-<label class="font-label-code text-label-code text-on-surface uppercase">Name</label>
-<input class="px-4 py-3 rounded-xl bg-surface-container-lowest border border-outline-variant/30 text-on-surface font-label-code text-label-code placeholder:text-on-surface-variant/40 focus:outline-none focus:border-secondary shadow-inner" placeholder="Your name" required="" type="text">
-</div>
-<div class="flex flex-col gap-2">
-<label class="font-label-code text-label-code text-on-surface uppercase">Email Address</label>
-<input class="px-4 py-3 rounded-xl bg-surface-container-lowest border border-outline-variant/30 text-on-surface font-label-code text-label-code placeholder:text-on-surface-variant/40 focus:outline-none focus:border-secondary shadow-inner" placeholder="you@example.com" required="" type="email">
-</div>
-</div>
-<div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-<div class="flex flex-col gap-2">
-<label class="font-label-code text-label-code text-on-surface uppercase">Practice Area</label>
-<select class="px-4 py-3 rounded-xl bg-surface-container-lowest border border-outline-variant/30 text-on-surface font-label-code text-label-code focus:outline-none focus:border-secondary shadow-inner cursor-pointer">
-<option value="architecture">Research &amp; Design</option>
-<option value="science">AI &amp; Software</option>
-<option value="systems">3D &amp; Spatial Media</option>
-<option value="animation">Digital Craft / Other</option>
-</select>
-</div>
-<div class="flex flex-col gap-2">
-<label class="font-label-code text-label-code text-on-surface uppercase">Portfolio or Website (optional)</label>
-<input class="px-4 py-3 rounded-xl bg-surface-container-lowest border border-outline-variant/30 text-on-surface font-label-code text-label-code placeholder:text-on-surface-variant/40 focus:outline-none focus:border-secondary shadow-inner" placeholder="https://github.com/... or project link" required="" type="url">
-</div>
-</div>
-<!-- Mandatory Vetting Checkboxes -->
-<div class="p-4 rounded-xl bg-surface-container-lowest border border-secondary/40 flex flex-col gap-3">
-<label class="flex items-start gap-3 cursor-pointer">
-<input class="mt-1 rounded bg-surface-container border-secondary/40 text-secondary focus:ring-secondary" required="" type="checkbox">
-<span class="font-body-sm text-[12px] text-white">
-<strong>Portfolio Permission:</strong> I confirm that any links or materials I share are mine to share.
-                  </span>
-</label>
-<label class="flex items-start gap-3 cursor-pointer">
-<input class="mt-1 rounded bg-surface-container border-secondary/40 text-secondary focus:ring-secondary" required="" type="checkbox">
-<span class="font-body-sm text-[12px] text-secondary">
-<strong>Email Draft:</strong> Submitting opens an email draft. This site does not store or send form contents.
-                  </span>
-</label>
-</div>
-<button class="w-full py-4 rounded-xl bg-secondary-container text-on-secondary-container border border-secondary/60 font-display-hero text-[13px] font-bold uppercase tracking-wider flex items-center justify-center gap-2 shadow-[0_0_24px_rgba(87,27,193,0.4)] hover:brightness-110 active:scale-[0.99] transition-all" type="submit">
-<span class="material-symbols-outlined text-[18px]">verified</span>
-<span>Start a Collaboration Enquiry</span>
-</button>
-</form>
-</div>
-<div class="pt-6 mt-6 border-t border-outline-variant/20 flex items-center justify-between text-on-surface-variant font-label-code text-label-code">
-<span>Epinoia Horizon Creative R&amp;D Collective</span>
-<div class="flex items-center gap-4">
-<a class="hover:text-primary cursor-pointer" href="/project-enquiry/">Project Enquiries</a>
-<a class="hover:text-primary cursor-pointer" href="mailto:epinoiahorizon@gmail.com">Email Contact</a>
-</div>
-</div>
-</div>
-<!-- Right Column: Buyer Protection & Email Concierge Desk -->
-<div class="lg:col-span-4 flex flex-col gap-6">
-<!-- Email Concierge Card -->
-<div class="p-8 rounded-3xl bg-surface-container-lowest border border-primary/20 shadow-xl flex flex-col gap-4">
-<div class="flex items-center justify-between">
-<span class="px-3 py-1 rounded-full bg-secondary-container/40 text-secondary font-label-badge text-label-badge uppercase">Contact Epinoia Horizon</span>
-<span class="material-symbols-outlined text-primary-container text-[20px]">support_agent</span>
-</div>
-<h3 class="font-display-hero text-[20px] text-white font-bold uppercase">
-              Start a Conversation
-            </h3>
-<p class="font-body-sm text-[13px] text-on-surface-variant leading-relaxed">
-              For project enquiries or creative collaborations, email us directly. We do not collect form submissions on this website.
-            </p>
-<a class="p-4 rounded-2xl bg-surface-container-high/80 hover:bg-surface-bright border border-outline-variant/30 flex items-center justify-between gap-3 text-on-surface group transition-all" href="https://wa.me/6281776349779" target="_blank">
-<div class="flex items-center gap-3">
-<div class="w-10 h-10 rounded-xl bg-tertiary-container/20 flex items-center justify-center text-tertiary">
-<span class="material-symbols-outlined text-[22px]">chat</span>
-</div>
-<div class="flex flex-col">
-<span class="font-label-code text-[11px] text-on-surface-variant">Email</span>
-<span class="font-label-code text-body-md font-bold text-primary">epinoiahorizon@gmail.com</span>
-</div>
-</div>
-<span class="material-symbols-outlined text-primary group-hover:translate-x-1 transition-transform">open_in_new</span>
-</a>
-<div class="p-4 rounded-xl bg-surface-container-low/60 border border-outline-variant/20 flex flex-col gap-2">
-<div class="flex items-center gap-2 text-primary font-label-code text-[12px]">
-<span class="material-symbols-outlined text-[16px]">verified_user</span>
-<span>What to Include</span>
-</div>
-<p class="font-body-sm text-[11px] text-on-surface-variant leading-relaxed">
-                A brief description of the question, current stage and desired outcome helps us start the conversation.
-              </p>
-</div>
-</div>
-<!-- Direct Contact -->
-<div class="p-6 rounded-3xl bg-surface-container-low/60 border border-outline-variant/20 flex items-center justify-between gap-4 shadow-md">
-<div class="flex items-center gap-3">
-<div class="w-10 h-10 rounded-xl bg-primary-container/20 flex items-center justify-center text-primary-container">
-<span class="material-symbols-outlined text-[22px]">payments</span>
-</div>
-<div class="flex flex-col">
-<span class="font-display-hero text-[14px] font-bold text-white uppercase">Direct Contact</span>
-<span class="font-label-code text-[11px] text-on-surface-variant">epinoiahorizon@gmail.com</span>
-</div>
-</div>
-<span class="px-2.5 py-1 rounded-full bg-surface-container font-label-badge text-label-badge text-tertiary">OPEN</span>
-</div>
-</div>
-</div>
-</section>
-</div>
-<!-- Interactive Tab & Milestone Phase Switcher Scripts -->
-<script>
-    function switchInquiryTab(tab) {
-      window.location.href = tab === 'consultant'
-        ? '/collaboration-enquiry/'
-        : '/project-enquiry/';
-    }
+        </article>
+        <article class="craft-card">
+          <span class="craft-num">03</span>
+          <h3>Zero-Bloat Performance</h3>
+          <p>
+            Instanced pavé geometry, IntersectionObserver viewport culling, and single-context PBR card baking
+            keep frame rates fluid across desktop and mobile devices.
+          </p>
+        </article>
+      </div>
+    </section>
 
-    function selectPhase(id, el) {
-      const cards = document.querySelectorAll('.phase-card');
-      cards.forEach(c => {
-        c.classList.remove('active');
-        c.classList.remove('bg-surface-container-high/90', 'border-primary/40');
-        c.classList.add('bg-surface-container-low/70', 'border-outline-variant/30');
-      });
-      el.classList.add('active');
-      el.classList.add('bg-surface-container-high/90', 'border-primary/40');
-      el.classList.remove('bg-surface-container-low/70', 'border-outline-variant/30');
+    <!-- BESPOKE CONCIERGE FORM (Modern :user-invalid + ARIA live region validation) -->
+    <section class="section concierge-section" id="concierge" aria-labelledby="concierge-heading">
+      <div class="concierge-card">
+        <div class="concierge-copy">
+          <p class="eyebrow">Private Commission</p>
+          <h2 id="concierge-heading" class="section-title">Book a Private 3D Viewing</h2>
+          <p>
+            Commission a custom pendant silhouette, heirloom stone reset, or matched bridal suite with our master
+            bench jewelers. Receive a private CAD render within 48 hours.
+          </p>
+          <ul class="concierge-perks">
+            <li>GIA-certified loose stone sourcing</li>
+            <li>Complimentary insured global shipping</li>
+            <li>Lifetime ultrasonic cleaning &amp; prong inspection</li>
+          </ul>
+        </div>
 
-      const snippet = document.getElementById('planner-code-body');
-      if (id === 1) {
-        snippet.innerHTML = `
-<div class="text-on-surface-variant/60">// Example project brief · local preview only</div>
-<div class="text-secondary">{</div>
-<div class="pl-4"><span class="text-primary">"collective_project"</span>: <span class="text-primary-container">"New_Creative_R&D_Project"</span>,</div>
-<div class="pl-4"><span class="text-primary">"current_phase"</span>: <span class="text-tertiary">"01_RESEARCH_AND_DISCOVERY"</span>,</div>
-<div class="pl-4"><span class="text-primary">"collaboration_mode"</span>: <span class="text-on-surface">"Defined together"</span>,</div>
-<div class="pl-4"><span class="text-primary">"status"</span>: <span class="text-tertiary-container">"Draft"</span>,</div>
-<div class="pl-4"><span class="text-primary">"milestones"</span>: [</div>
-<div class="pl-8">{ <span class="text-tertiary">"gate"</span>: 1, <span class="text-primary">"item"</span>: <span class="text-primary-container">"Technical & Creative Scoping"</span>, <span class="text-primary">"status"</span>: <span class="text-tertiary">"READY"</span> },</div>
-<div class="pl-8">{ <span class="text-tertiary">"gate"</span>: 2, <span class="text-primary">"item"</span>: <span class="text-primary-container">"Working Prototype"</span>, <span class="text-primary">"status"</span>: <span class="text-primary">"IN_PROGRESS"</span> },</div>
-<div class="pl-8">{ <span class="text-tertiary">"gate"</span>: 3, <span class="text-primary">"item"</span>: <span class="text-primary-container">"Documented Handoff"</span>, <span class="text-primary">"status"</span>: <span class="text-secondary">"PENDING"</span> }</div>
-<div class="pl-4">]</div>
-<div class="text-secondary">}</div>`;
-      } else if (id === 2) {
-        snippet.innerHTML = `
-<div class="text-on-surface-variant/60">// Phase 02: 3D Previs & Kinematic Mesh Generation</div>
-<div class="text-secondary">{</div>
-<div class="pl-4"><span class="text-primary">"render_engine"</span>: <span class="text-tertiary-container">"WebGL_2.0_Tessellator"</span>,</div>
-<div class="pl-4"><span class="text-primary">"cad_specifications"</span>: <span class="text-primary-container">"925_Sterling_Solid_Wax.stl"</span>,</div>
-<div class="pl-4"><span class="text-primary">"active_kinematics"</span>: { <span class="text-secondary">"bones"</span>: 64, <span class="text-secondary">"fps_target"</span>: 120 },</div>
-<div class="pl-4"><span class="text-primary">"milestones_unlocked"</span>: [</div>
-<div class="pl-8">{ <span class="text-tertiary">"task"</span>: <span class="text-primary-container">"Physical Lost-Wax Mold 3D Print"</span>, <span class="text-primary">"readiness"</span>: <span class="text-primary">"95%"</span> },</div>
-<div class="pl-8">{ <span class="text-tertiary">"task"</span>: <span class="text-primary-container">"Spatial Particle Shader Pipeline"</span>, <span class="text-primary">"readiness"</span>: <span class="text-tertiary">"80%"</span> }</div>
-<div class="pl-4">]</div>
-<div class="text-secondary">}</div>`;
-      } else {
-        snippet.innerHTML = `
-<div class="text-on-surface-variant/60">// Phase 03: Final Deployment & Atelier Physical Delivery</div>
-<div class="text-secondary">{</div>
-<div class="pl-4"><span class="text-primary">"assay_certification"</span>: <span class="text-primary">"925_SOLID_SILVER_VERIFIED"</span>,</div>
-<div class="pl-4"><span class="text-primary">"repository_hash"</span>: <span class="text-tertiary">"0x89fe...b412_immutable"</span>,</div>
-<div class="pl-4"><span class="text-primary">"physical_dispatch"</span>: <span class="text-primary-container">"Courier Scope Tracked"</span>,</div>
-<div class="pl-4"><span class="text-primary">"sprint_signoff"</span>: <span class="text-tertiary-container">"PASSED_100%"</span></div>
-<div class="text-secondary">}</div>`;
-      }
-    }
+        <form id="concierge-form" class="concierge-form" novalidate>
+          <div class="field">
+            <label for="client-name">Full Name</label>
+            <span id="client-name-hint" class="hint">Enter your first and last name</span>
+            <input
+              type="text"
+              id="client-name"
+              name="name"
+              required
+              minlength="2"
+              autocomplete="name"
+              aria-describedby="client-name-hint"
+              data-error="client-name-error"
+              placeholder="Elena Rostova"
+            />
+            <div id="client-name-error" class="error-msg">
+              <span role="img" aria-label="Error">✕</span> Please enter your full name (at least 2 characters).
+            </div>
+          </div>
 
-    function setVisualMode(mode) {
-      const labels = { gold: 'MODE: GOLD FIELD', cyan: 'MODE: CYAN GRID', violet: 'MODE: VIOLET ORBIT' };
-      const colors = {
-        gold: { border: 'rgba(251,191,36,.75)', glow: '0 0 35px rgba(251,191,36,.35)' },
-        cyan: { border: 'rgba(79,217,248,.8)', glow: '0 0 35px rgba(79,217,248,.32)' },
-        violet: { border: 'rgba(208,188,255,.8)', glow: '0 0 35px rgba(208,188,255,.32)' }
-      };
-      const readout = document.getElementById('viewport-mode');
-      if (readout) readout.textContent = labels[mode] || labels.gold;
-      const artifact = document.getElementById('visual-artifact');
-      if (artifact && colors[mode]) {
-        artifact.style.borderColor = colors[mode].border;
-        artifact.style.boxShadow = colors[mode].glow;
-      }
-      document.querySelectorAll('[data-visual-mode]').forEach((button) => {
-        button.setAttribute('aria-pressed', String(button.dataset.visualMode === mode));
-      });
-    }
+          <div class="field">
+            <label for="client-email">Email Address</label>
+            <span id="client-email-hint" class="hint">Format: you@example.com</span>
+            <input
+              type="email"
+              id="client-email"
+              name="email"
+              required
+              autocomplete="email"
+              aria-describedby="client-email-hint"
+              data-error="client-email-error"
+              placeholder="elena@atelier.com"
+            />
+            <div id="client-email-error" class="error-msg">
+              <span role="img" aria-label="Error">✕</span> Enter a valid email address in the format you@example.com.
+            </div>
+          </div>
 
-    function runPlannerSimulation() {
-      const active = document.querySelector('.phase-card.active') || document.querySelector('.phase-card');
-      const title = active ? active.querySelector('h3')?.textContent.trim() : 'Research & Discovery';
-      const status = document.getElementById('planner-status');
-      if (status) status.innerHTML = `<span class="w-2 h-2 rounded-full bg-tertiary-container"></span> LOCAL PREVIEW READY · ${title}`;
-    }
+          <div class="field">
+            <label for="client-interest">Piece Category</label>
+            <span id="client-interest-hint" class="hint">Choose the jewelry type you want to commission</span>
+            <select
+              id="client-interest"
+              name="interest"
+              required
+              aria-describedby="client-interest-hint"
+              data-error="client-interest-error"
+            >
+              <option value="">Select a category…</option>
+              <option value="pendant">Bespoke Pendant</option>
+              <option value="bracelet">Sculpted Cuff or Tennis Bracelet</option>
+              <option value="ring">Solitaire or Heirloom Ring</option>
+              <option value="earrings">Matched Drop Earrings</option>
+            </select>
+            <div id="client-interest-error" class="error-msg">
+              <span role="img" aria-label="Error">✕</span> Please select a jewelry category.
+            </div>
+          </div>
 
-    function copyPlannerBrief() {
-      const preview = document.getElementById('planner-code-body');
-      const status = document.getElementById('planner-status');
-      if (!preview) return;
-      if (!navigator.clipboard) {
-        if (status) status.textContent = 'SELECT AND COPY THE BRIEF';
-        return;
-      }
-      navigator.clipboard.writeText(preview.innerText.trim()).then(() => {
-        if (status) status.innerHTML = '<span class="w-2 h-2 rounded-full bg-tertiary-container"></span> BRIEF COPIED · LOCAL ONLY';
-      }).catch(() => {
-        if (status) status.textContent = 'SELECT AND COPY THE BRIEF';
-      });
-    }
+          <div class="field">
+            <label for="client-notes">Commission Notes</label>
+            <span id="client-notes-hint" class="hint">Preferred metal, stone carat, or occasion date</span>
+            <textarea
+              id="client-notes"
+              name="notes"
+              rows="3"
+              required
+              minlength="10"
+              aria-describedby="client-notes-hint"
+              data-error="client-notes-error"
+              placeholder="18K champagne gold pendant with pear-cut emerald for December anniversary…"
+            ></textarea>
+            <div id="client-notes-error" class="error-msg">
+              <span role="img" aria-label="Error">✕</span> Share at least 10 characters describing your piece.
+            </div>
+          </div>
 
-    function copyCollectiveEmail() {
-      if (!navigator.clipboard) { window.location.href = 'mailto:epinoiahorizon@gmail.com'; return; }
-      navigator.clipboard.writeText('epinoiahorizon@gmail.com').then(() => {
-        const feedback = document.getElementById('copy-feedback');
-        if (feedback) { feedback.classList.remove('opacity-0'); setTimeout(() => feedback.classList.add('opacity-0'), 2000); }
-      }).catch(() => { window.location.href = 'mailto:epinoiahorizon@gmail.com'; });
-    }
+          <button type="submit" class="btn-gold btn-full">Request Private Viewing</button>
+          <p id="concierge-status" class="form-status" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </main>
 
-    function sendInquiry(event, kind) {
-      event.preventDefault();
-      const form = event.currentTarget;
-      const fields = [...form.querySelectorAll('input:not([type=checkbox]), select, textarea')];
-      const details = fields.map((field) => {
-        const label = field.parentElement?.querySelector('label')?.innerText?.trim() || 'Response';
-        return `${label}: ${field.value.trim()}`;
-      }).join(String.fromCharCode(10));
-      const subject = encodeURIComponent(kind === 'project' ? 'Epinoia Horizon project enquiry' : 'Epinoia Horizon collaboration enquiry');
-      const body = encodeURIComponent([details, '', 'This draft was created locally from epinoiahorizon.com.'].join(String.fromCharCode(10)));
-      window.location.href = `mailto:epinoiahorizon@gmail.com?subject=${subject}&body=${body}`;
-    }
-</script>
-</div></main>
-<!-- Streamlined Sophisticated Footer -->
-<footer class="w-full bg-[#0c0e13] border-t border-primary/15 text-on-surface-variant">
-<div class="max-w-[1360px] mx-auto px-6 py-12 flex flex-col gap-8">
-<div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-6 pb-6 bg-surface-container-low/50 border border-outline-variant/20 px-6 py-4 rounded-2xl"><div class="flex items-center gap-3.5"><div class="relative flex items-center justify-center"><div class="w-3 h-3 rounded-full bg-primary-container animate-ping absolute"></div><div class="w-2.5 h-2.5 rounded-full bg-primary-container"></div></div><div class="flex flex-col"><div class="flex items-center gap-2"><span class="font-label-code text-label-code text-white font-semibold uppercase tracking-wider">EPINOIA HORIZON · CREATIVE R&amp;D COLLECTIVE</span><span class="px-2 py-0.5 rounded bg-primary-container/20 border border-primary-container/40 text-primary-container font-label-badge text-[9px] uppercase font-bold">RESEARCH · DESIGN · DEVELOPMENT</span></div><span class="font-label-badge text-label-badge text-primary mt-0.5">Creative research, prototyping and development.</span></div></div><div class="flex flex-wrap items-center gap-3 font-label-code text-label-code"><div class="px-3 py-1.5 rounded-lg bg-surface-container-lowest border border-outline-variant/30 flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-tertiary-container animate-pulse"></span><span class="material-symbols-outlined text-[15px] text-tertiary">dns</span><span class="text-white font-medium">Creative Technology</span></div><div class="px-3 py-1.5 rounded-lg bg-surface-container-lowest border border-outline-variant/30 flex items-center gap-2"><span class="material-symbols-outlined text-[15px] text-primary-container">verified_user</span><span class="text-primary font-medium">Open Collaboration</span></div><div class="px-3 py-1.5 rounded-lg bg-surface-container-lowest border border-secondary/30 flex items-center gap-2"><span class="material-symbols-outlined text-[15px] text-secondary">lock</span><span class="text-secondary font-medium">Interdisciplinary Practice</span></div></div></div>
-<div class="flex flex-col md:flex-row items-center justify-between gap-6">
-<div class="flex flex-col gap-1 text-center md:text-left">
-<span class="font-display-hero text-body-md font-bold tracking-widest text-primary uppercase">EPINOIA HORIZON</span>
-<p class="font-body-sm text-body-sm text-on-surface-variant">Creative research and development across technology and creative practice.</p>
-</div>
-<div class="flex flex-wrap items-center justify-center gap-6 font-body-sm text-body-sm">
-<a class="text-on-surface-variant hover:text-primary transition-colors" href="#planner-section">Project Planner</a>
-<a class="text-on-surface-variant hover:text-primary transition-colors flex items-center gap-1" href="https://github.com/epinoiahorizon" target="_blank" rel="noopener noreferrer"><span class="material-symbols-outlined text-[16px]">terminal</span>GitHub</a>
-<a class="text-on-surface-variant hover:text-primary transition-colors" href="#capabilities">Consultancy Services</a>
-<a class="text-on-surface-variant hover:text-primary transition-colors" href="#vault-section">Focus Areas</a>
-<a class="text-on-surface-variant hover:text-primary transition-colors" href="https://epinoia-portal.pages.dev/">Member Portal</a>
-</div>
-</div>
-<div class="flex flex-col sm:flex-row items-center justify-between gap-4 pt-6 border-t border-outline-variant/15 text-on-surface-variant font-label-badge text-label-badge">
-<div class="flex items-center gap-2">
-<span>© 2026 Epinoia Horizon Creative Research &amp; Development Collective.</span>
-</div>
-<div class="flex items-center gap-4">
-<span>Current practice</span>
-<a class="text-on-surface-variant hover:text-primary transition-colors" href="mailto:epinoiahorizon@gmail.com">Email contact</a>
-</div>
-</div>
-</div>
-</footer>
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <span class="brand-crest" aria-hidden="true">◆</span>
+        <span>EPINOIA HAUTE JOAILLERIE</span>
+      </div>
+      <p class="footer-copy">
+        3D Jewelry E-Commerce Template · Powered by Three.js PBR Optics · Customize catalog in <code>src/data/products.js</code>
+      </p>
+    </div>
+  </footer>
 
+  <!-- NATIVE MODAL DIALOG: SHOPPING BAG DRAWER (Top-Layer Animated + Scroll Contained) -->
+  <dialog id="cart-dialog" class="drawer-dialog" closedby="any" aria-labelledby="cart-dialog-title">
+    <div class="drawer-shell">
+      <header class="drawer-header">
+        <h1 id="cart-dialog-title" class="drawer-title">Your Atelier Bag</h1>
+        <button type="button" class="icon-close-btn" id="close-cart-btn" aria-label="Close bag" autofocus>
+          ✕
+        </button>
+      </header>
 
+      <div class="drawer-body" id="cart-items-container">
+        <!-- Cart items rendered dynamically -->
+      </div>
 
+      <footer class="drawer-footer">
+        <div class="shipping-note" id="shipping-note-text">Complimentary insured vault delivery included</div>
+        <div class="subtotal-row">
+          <span>Estimated Total</span>
+          <strong id="cart-subtotal">$0</strong>
+        </div>
+        <button type="button" class="btn-gold btn-full" id="checkout-btn" disabled>
+          Proceed to Vault Checkout
+        </button>
+      </footer>
+    </div>
+  </dialog>
 
+  <!-- NATIVE MODAL DIALOG: VAULT CHECKOUT FORM -->
+  <dialog id="checkout-dialog" class="modal-dialog checkout-dialog" closedby="any" aria-labelledby="checkout-dialog-title">
+    <div class="modal-shell checkout-shell">
+      <header class="modal-header">
+        <div>
+          <p class="eyebrow modal-eyebrow">Insured Private Reservation</p>
+          <h1 id="checkout-dialog-title" class="modal-title">Vault Checkout</h1>
+        </div>
+        <button type="button" class="icon-close-btn" id="close-checkout-btn" aria-label="Close checkout" autofocus>
+          ✕
+        </button>
+      </header>
 
+      <form id="checkout-form" class="checkout-form" novalidate>
+        <div class="modal-body checkout-body">
+          <div class="checkout-auth-banner" id="checkout-auth-banner"></div>
+          <div class="checkout-summary" id="checkout-summary" aria-live="polite"></div>
 
-</body></html>
+          <div class="checkout-fields">
+            <p class="checkout-fieldset-head">Client Details &amp; Delivery</p>
+            <div class="checkout-grid-2">
+              <div class="field">
+                <label for="checkout-name">Full Name</label>
+                <input
+                  type="text"
+                  id="checkout-name"
+                  name="name"
+                  required
+                  minlength="2"
+                  autocomplete="name"
+                  placeholder="Elena Rostova"
+                  aria-describedby="checkout-name-error"
+                  data-error="checkout-name-error"
+                />
+                <div id="checkout-name-error" class="error-msg">
+                  <span role="img" aria-label="Error">✕</span> Enter your full name (at least 2 characters).
+                </div>
+              </div>
+
+              <div class="field">
+                <label for="checkout-email">Email Address</label>
+                <input
+                  type="email"
+                  id="checkout-email"
+                  name="email"
+                  required
+                  autocomplete="email"
+                  placeholder="elena@example.com"
+                  aria-describedby="checkout-email-error"
+                  data-error="checkout-email-error"
+                />
+                <div id="checkout-email-error" class="error-msg">
+                  <span role="img" aria-label="Error">✕</span> Enter a valid email address (you@example.com).
+                </div>
+              </div>
+            </div>
+
+            <div class="checkout-grid-2">
+              <div class="field">
+                <label for="checkout-phone">Phone / WhatsApp <span class="optional-tag">optional</span></label>
+                <input type="tel" id="checkout-phone" name="phone" autocomplete="tel" placeholder="+62 812 0000 0000" />
+              </div>
+              <div class="field">
+                <label for="checkout-country">Country / Region</label>
+                <input
+                  type="text"
+                  id="checkout-country"
+                  name="country"
+                  required
+                  minlength="2"
+                  autocomplete="country-name"
+                  value="Indonesia"
+                  placeholder="Indonesia"
+                  aria-describedby="checkout-country-error"
+                  data-error="checkout-country-error"
+                />
+                <div id="checkout-country-error" class="error-msg">
+                  <span role="img" aria-label="Error">✕</span> Enter your country or region.
+                </div>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="checkout-address">Delivery Address</label>
+              <input
+                type="text"
+                id="checkout-address"
+                name="address"
+                required
+                minlength="6"
+                autocomplete="street-address"
+                placeholder="Street, building, suite"
+                aria-describedby="checkout-address-error"
+                data-error="checkout-address-error"
+              />
+              <div id="checkout-address-error" class="error-msg">
+                <span role="img" aria-label="Error">✕</span> Enter a complete delivery address (at least 6 characters).
+              </div>
+            </div>
+
+            <div class="checkout-grid-2">
+              <div class="field">
+                <label for="checkout-city">City</label>
+                <input
+                  type="text"
+                  id="checkout-city"
+                  name="city"
+                  required
+                  minlength="2"
+                  autocomplete="address-level2"
+                  placeholder="Jakarta"
+                  aria-describedby="checkout-city-error"
+                  data-error="checkout-city-error"
+                />
+                <div id="checkout-city-error" class="error-msg">
+                  <span role="img" aria-label="Error">✕</span> Enter your city.
+                </div>
+              </div>
+              <div class="field">
+                <label for="checkout-postal">Postal Code <span class="optional-tag">optional</span></label>
+                <input type="text" id="checkout-postal" name="postal" autocomplete="postal-code" placeholder="12190" />
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="checkout-note">Atelier Note <span class="optional-tag">optional</span></label>
+              <textarea
+                id="checkout-note"
+                name="note"
+                rows="2"
+                placeholder="Gift wrapping, preferred delivery window, ring sizing note…"
+              ></textarea>
+            </div>
+          </div>
+
+          <p class="form-status checkout-error" id="checkout-error" role="alert" aria-live="assertive"></p>
+        </div>
+
+        <footer class="checkout-footer">
+          <button type="button" class="dev-btn" id="checkout-back-btn">← Back to Bag</button>
+          <button type="submit" class="btn-gold" id="place-order-btn">Place Reservation</button>
+        </footer>
+      </form>
+    </div>
+  </dialog>
+
+  <!-- NATIVE MODAL DIALOG: ORDER CONFIRMATION -->
+  <dialog id="order-success-dialog" class="modal-dialog" closedby="any" aria-labelledby="order-success-title">
+    <div class="modal-shell">
+      <header class="modal-header">
+        <div>
+          <p class="eyebrow modal-eyebrow">Private Vault Reservation</p>
+          <h1 id="order-success-title" class="modal-title">Reservation Confirmed</h1>
+        </div>
+        <button type="button" class="icon-close-btn" id="close-order-success-btn" aria-label="Close confirmation" autofocus>
+          ✕
+        </button>
+      </header>
+      <div class="modal-body">
+        <p class="success-order-no" id="order-success-number"></p>
+        <p class="modal-lead" id="order-success-text"></p>
+        <div class="success-meta" id="order-success-meta"></div>
+        <p class="muted">
+          Our vault concierge will email your secure payment link and insured delivery schedule within 24 hours.
+          Each piece is hand-finished and hallmarked before dispatch.
+        </p>
+      </div>
+      <div class="modal-actions modal-actions-gap">
+        <button type="button" class="dev-btn" id="order-success-view-account">View in My Account</button>
+        <button type="button" class="btn-gold" id="order-success-continue">Continue Exploring</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- NATIVE MODAL DIALOG: PRODUCT DETAIL / QUICK VIEW -->
+  <dialog id="product-dialog" class="modal-dialog product-dialog" closedby="any" aria-labelledby="product-dialog-title">
+    <div class="modal-shell product-shell">
+      <button type="button" class="icon-close-btn product-close" id="close-product-dialog" aria-label="Close piece details" autofocus>
+        ✕
+      </button>
+      <div id="product-dialog-content" class="product-detail-grid"></div>
+    </div>
+  </dialog>
+
+  <!-- NATIVE MODAL DIALOG: CLIENT SIGN IN / REGISTRATION / STUDIO DEV SIGN IN -->
+  <dialog id="auth-dialog" class="modal-dialog auth-dialog" closedby="any" aria-labelledby="auth-dialog-title">
+    <div class="modal-shell">
+      <header class="modal-header">
+        <div>
+          <p class="eyebrow modal-eyebrow" id="auth-eyebrow">Atelier Client Access</p>
+          <h1 id="auth-dialog-title" class="modal-title">Sign In or Join</h1>
+        </div>
+        <button type="button" class="icon-close-btn" id="close-auth-btn" aria-label="Close sign in" autofocus>
+          ✕
+        </button>
+      </header>
+
+      <div class="modal-body auth-body">
+        <p class="auth-context-note" id="auth-context-note" hidden></p>
+
+        <div class="auth-tabs" id="auth-tabs" role="group" aria-label="Choose sign in or registration">
+          <button type="button" class="auth-tab is-active" id="auth-tab-login" aria-pressed="true">Sign In</button>
+          <button type="button" class="auth-tab" id="auth-tab-register" aria-pressed="false">Create Client Account</button>
+        </div>
+
+        <form id="auth-login-form" class="auth-form" novalidate>
+          <div class="field">
+            <label for="auth-login-email">Email Address</label>
+            <input
+              type="email"
+              id="auth-login-email"
+              name="email"
+              required
+              autocomplete="email"
+              placeholder="you@example.com"
+              aria-describedby="auth-login-email-error"
+              data-error="auth-login-email-error"
+            />
+            <div id="auth-login-email-error" class="error-msg">
+              <span role="img" aria-label="Error">✕</span> Enter a valid email address.
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="auth-login-password">Password</label>
+            <input
+              type="password"
+              id="auth-login-password"
+              name="password"
+              required
+              minlength="8"
+              autocomplete="current-password"
+              placeholder="••••••••"
+              aria-describedby="auth-login-password-error"
+              data-error="auth-login-password-error"
+            />
+            <div id="auth-login-password-error" class="error-msg">
+              <span role="img" aria-label="Error">✕</span> Password must be at least 8 characters.
+            </div>
+          </div>
+
+          <button type="submit" class="btn-gold btn-full" id="auth-login-submit">Sign In</button>
+          <p class="auth-hint" id="auth-dev-hint" hidden></p>
+        </form>
+
+        <form id="auth-register-form" class="auth-form" novalidate hidden>
+          <div class="field">
+            <label for="auth-register-name">Full Name</label>
+            <input
+              type="text"
+              id="auth-register-name"
+              name="name"
+              required
+              minlength="2"
+              autocomplete="name"
+              placeholder="Elena Rostova"
+              aria-describedby="auth-register-name-error"
+              data-error="auth-register-name-error"
+            />
+            <div id="auth-register-name-error" class="error-msg">
+              <span role="img" aria-label="Error">✕</span> Enter your full name (at least 2 characters).
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="auth-register-email">Email Address</label>
+            <input
+              type="email"
+              id="auth-register-email"
+              name="email"
+              required
+              autocomplete="email"
+              placeholder="you@example.com"
+              aria-describedby="auth-register-email-error"
+              data-error="auth-register-email-error"
+            />
+            <div id="auth-register-email-error" class="error-msg">
+              <span role="img" aria-label="Error">✕</span> Enter a valid email address.
+            </div>
+          </div>
+
+          <div class="checkout-grid-2">
+            <div class="field">
+              <label for="auth-register-password">Password</label>
+              <input
+                type="password"
+                id="auth-register-password"
+                name="password"
+                required
+                minlength="8"
+                autocomplete="new-password"
+                placeholder="8+ chars, letter &amp; number"
+                aria-describedby="auth-register-password-error"
+                data-error="auth-register-password-error"
+              />
+              <div id="auth-register-password-error" class="error-msg">
+                <span role="img" aria-label="Error">✕</span> At least 8 characters with a letter and a number.
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="auth-register-confirm">Confirm Password</label>
+              <input
+                type="password"
+                id="auth-register-confirm"
+                name="confirm"
+                required
+                autocomplete="new-password"
+                placeholder="Repeat password"
+                aria-describedby="auth-register-confirm-error"
+                data-error="auth-register-confirm-error"
+              />
+              <div id="auth-register-confirm-error" class="error-msg">
+                <span role="img" aria-label="Error">✕</span> Passwords must match.
+              </div>
+            </div>
+          </div>
+
+          <button type="submit" class="btn-gold btn-full" id="auth-register-submit">Create Client Account</button>
+        </form>
+
+        <p id="auth-status" class="form-status auth-status" role="status" aria-live="polite"></p>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- NATIVE MODAL DIALOG: CLIENT ACCOUNT (PROFILE / ORDERS / VAULT / REQUESTS) -->
+  <dialog id="account-dialog" class="modal-dialog account-dialog" closedby="any" aria-labelledby="account-dialog-title">
+    <div class="modal-shell account-shell">
+      <header class="modal-header">
+        <div>
+          <p class="eyebrow modal-eyebrow">Private Client Salon</p>
+          <h1 id="account-dialog-title" class="modal-title">My Atelier Account</h1>
+        </div>
+        <button type="button" class="icon-close-btn" id="close-account-btn" aria-label="Close account" autofocus>
+          ✕
+        </button>
+      </header>
+      <div class="modal-body account-body" id="account-content"></div>
+    </div>
+  </dialog>
+
+  <!-- NON-MODAL TOP-LAYER DEV STUDIO PANEL (<dialog popover="manual"> keeps 3D canvas interactive!) -->
+  <dialog id="dev-panel" popover="manual" class="dev-panel-dialog" aria-labelledby="dev-panel-title">
+    <div class="dev-panel-shell">
+      <header class="dev-panel-header">
+        <div>
+          <div class="dev-panel-kicker">LIVE MERCHANDISING CMS · CTRL+SHIFT+D</div>
+          <h2 id="dev-panel-title" class="dev-panel-title">Dev Studio Panel</h2>
+          <div class="dev-panel-user" id="dev-panel-user" hidden></div>
+        </div>
+        <button type="button" class="icon-close-btn" id="close-dev-panel-btn" aria-label="Close Dev Studio Panel">
+          ✕
+        </button>
+      </header>
+
+      <div class="dev-tabs">
+        <div class="dev-tablist" focusgroup="tablist nomemory" aria-label="Dev Panel Sections">
+          <button type="button" id="dev-tab-products" aria-selected="true" focusgroupstart>Products &amp; 3D</button>
+          <button type="button" id="dev-tab-uploads">Uploads</button>
+          <button type="button" id="dev-tab-brand">Brand</button>
+          <button type="button" id="dev-tab-materials">Metals &amp; Gems</button>
+          <button type="button" id="dev-tab-access">Access</button>
+          <button type="button" id="dev-tab-export">Export</button>
+        </div>
+
+        <div class="dev-tabpanels">
+          <div role="tabpanel" aria-labelledby="dev-tab-products">
+            <div class="dev-tab-inner" id="dev-products-content"></div>
+          </div>
+          <div role="tabpanel" aria-labelledby="dev-tab-uploads" hidden="until-found">
+            <div class="dev-tab-inner" id="dev-uploads-content"></div>
+          </div>
+          <div role="tabpanel" aria-labelledby="dev-tab-brand" hidden="until-found">
+            <div class="dev-tab-inner" id="dev-brand-content"></div>
+          </div>
+          <div role="tabpanel" aria-labelledby="dev-tab-materials" hidden="until-found">
+            <div class="dev-tab-inner" id="dev-materials-content"></div>
+          </div>
+          <div role="tabpanel" aria-labelledby="dev-tab-access" hidden="until-found">
+            <div class="dev-tab-inner" id="dev-access-content"></div>
+          </div>
+          <div role="tabpanel" aria-labelledby="dev-tab-export" hidden="until-found">
+            <div class="dev-tab-inner" id="dev-export-content"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- SAFE DESTRUCTIVE CONFIRMATION DIALOG (autofocus on Cancel) -->
+  <dialog id="dev-reset-dialog" class="modal-dialog" aria-labelledby="dev-reset-title">
+    <div class="modal-shell">
+      <header class="modal-header">
+        <h1 id="dev-reset-title" class="modal-title">Reset Factory Defaults?</h1>
+      </header>
+      <div class="modal-body">
+        <p class="modal-lead">
+          This clears all custom products, brand text, material edits, and locally uploaded <code>.glb</code> models in this browser.
+        </p>
+        <p class="muted">Client accounts, orders, and your Studio Dev login stay untouched.</p>
+      </div>
+      <div class="modal-actions modal-actions-gap">
+        <button type="button" class="btn-outline btn-sm" id="cancel-reset-btn" autofocus>Cancel</button>
+        <button type="button" class="dev-btn dev-btn-danger" id="confirm-reset-btn">Reset Everything</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- REUSABLE DEV CONFIRMATION DIALOG (destructive actions: delete asset / client) -->
+  <dialog id="dev-confirm-dialog" class="modal-dialog" aria-labelledby="dev-confirm-title">
+    <div class="modal-shell">
+      <header class="modal-header">
+        <h1 id="dev-confirm-title" class="modal-title">Confirm Action</h1>
+      </header>
+      <div class="modal-body">
+        <p class="modal-lead" id="dev-confirm-lead"></p>
+      </div>
+      <div class="modal-actions modal-actions-gap">
+        <button type="button" class="btn-outline btn-sm" id="dev-confirm-cancel" autofocus>Cancel</button>
+        <button type="button" class="dev-btn dev-btn-danger" id="dev-confirm-ok">Confirm</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Subtle toast feedback -->
+  <div id="toast-bar" class="toast-bar" role="status" aria-live="polite" hidden></div>
+
+</body>
+</html>

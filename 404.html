@@ -1,20 +1,69 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="UTF-8"><title>404 — Epinoia Horizon</title>
-<meta name="robots" content="noindex, follow">
-<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
-<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Cinzel:wght@700&display=swap" rel="stylesheet">
-<style>
-body{margin:0;height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;
-background:#111319;color:#e2e2ea;font-family:'JetBrains Mono',monospace;text-align:center;padding:0 20px}
-h1{font-family:'Cinzel',serif;font-size:clamp(48px,10vw,110px);color:#ffe1a7;margin:0}
-p{letter-spacing:.14em;margin:14px 0 30px;font-size:14px}
-a{color:#261a00;background:#fbbf24;text-decoration:none;font-weight:700;letter-spacing:.12em;
-padding:14px 30px;border-radius:999px;font-size:13px}
-a:hover{box-shadow:0 6px 30px rgba(251,191,36,.35)}
-.hint{color:#586e75;font-size:12px;margin-top:26px}
-</style></head>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, follow" />
+  <title>Page Not Found — EPINOIA</title>
+  <style>
+    :root { color-scheme: dark; }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 32px;
+      background:
+        radial-gradient(circle at 75% 10%, rgba(217, 181, 111, 0.16), transparent 45%),
+        #08070b;
+      color: #f5f0e6;
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      text-align: center;
+    }
+    main { max-width: 520px; display: flex; flex-direction: column; align-items: center; gap: 14px; }
+    .crest { color: #d9b56f; letter-spacing: 0.3em; font-size: 0.9rem; }
+    .code {
+      margin: 0;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: clamp(4.5rem, 16vw, 7rem);
+      font-weight: 500;
+      line-height: 1;
+      color: #f2d79c;
+    }
+    h1 {
+      margin: 0;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: clamp(1.6rem, 4vw, 2.2rem);
+      font-weight: 500;
+    }
+    p { margin: 0; color: #b8b0a2; font-size: 0.92rem; line-height: 1.65; }
+    a.cta {
+      margin-top: 10px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 13px 26px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #f2d79c, #d9b56f);
+      color: #120e07;
+      font-size: 0.82rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      text-decoration: none;
+    }
+    a.cta:hover { background: linear-gradient(135deg, #faecc4, #f2d79c); }
+    a:focus-visible { outline: 2px solid #f2d79c; outline-offset: 3px; }
+  </style>
+</head>
 <body>
-<h1>404</h1>
-<p>THIS PAGE DOES NOT EXIST</p>
-<a href="/">RETURN TO EPINOIA HORIZON</a>
-</body></html>
+  <main>
+    <span class="crest" aria-hidden="true">◆ EPINOIA HAUTE JOAILLERIE</span>
+    <p class="code">404</p>
+    <h1>This jewel is not in our vault.</h1>
+    <p>The page you are looking for has moved or never existed. Return to the Maison to explore the live 3D collection.</p>
+    <a class="cta" href="/">Return to the Collection</a>
+  </main>
+</body>
+</html>
