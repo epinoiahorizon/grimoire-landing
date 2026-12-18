@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta http-equiv="refresh" content="0; url=/?dev=1" />
+  <title>Studio Access — EPINOIA</title>
+  <style>
+    :root { color-scheme: dark; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 32px;
+      background: radial-gradient(circle at 75% 10%, rgba(217, 181, 111, 0.16), transparent 45%), #08070b;
+      color: #f5f0e6;
+      font-family: system-ui, -apple-system, sans-serif;
+      text-align: center;
+    }
+    main { max-width: 420px; display: flex; flex-direction: column; align-items: center; gap: 14px; }
+    .crest { color: #d9b56f; letter-spacing: 0.28em; font-size: 0.78rem; }
+    h1 { margin: 0; font-family: Georgia, serif; font-weight: 500; font-size: 1.8rem; }
+    p { margin: 0; color: #b8b0a2; font-size: 0.9rem; line-height: 1.6; }
+    a.cta {
+      margin-top: 8px;
+      display: inline-flex;
+      padding: 12px 24px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #f2d79c, #d9b56f);
+      color: #120e07;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      text-decoration: none;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <span class="crest">◆ EPINOIA · STUDIO ACCESS</span>
+    <h1>Opening Studio Sign In…</h1>
+    <p>If you are not redirected automatically, continue to the Studio Dev sign in.</p>
+    <a class="cta" href="/?dev=1">Continue to Studio Sign In</a>
+  </main>
+  <script>
+    location.replace('/?dev=1');
+  </script>
+</body>
+</html>
