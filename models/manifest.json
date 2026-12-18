@@ -1,0 +1,14 @@
+{
+  "models": [
+    {
+      "id": "bracelet-hr-v1",
+      "name": "HR Sculpted Bracelet V1",
+      "file": "/models/bracelet-hr-v1.glb",
+      "productId": "aurelia-cuff",
+      "source": "bracelet   hr   V1.glb — exported from Blender 5.2, optimized for web",
+      "note": "Original gold + silver + ruby materials, lid reveal animation (381k tris · 7.5 MB)",
+      "sizeBytes": 7837784,
+      "triangles": 381289
+    }
+  ]
+}
