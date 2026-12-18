@@ -2,51 +2,111 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="robots" content="noindex, nofollow" />
-  <meta http-equiv="refresh" content="0; url=/?dev=1" />
-  <title>Studio Access — EPINOIA</title>
+  <meta name="theme-color" content="#e9c2c1" />
+  <meta http-equiv="refresh" content="0; url=/?studio=1" />
+  <title>Studio Access Key — EPINOIA Horizon</title>
   <style>
-    :root { color-scheme: dark; }
+    :root { color-scheme: light; }
+    * { box-sizing: border-box; }
     body {
       margin: 0;
-      min-height: 100vh;
+      min-height: 100dvh;
       display: grid;
       place-items: center;
-      padding: 32px;
-      background: radial-gradient(circle at 75% 10%, rgba(217, 181, 111, 0.16), transparent 45%), #08070b;
-      color: #f5f0e6;
-      font-family: system-ui, -apple-system, sans-serif;
+      padding: 28px;
+      background:
+        radial-gradient(1100px 760px at 82% 2%, rgba(255, 247, 240, 0.95) 0%, transparent 58%),
+        radial-gradient(900px 760px at 4% 34%, rgba(251, 233, 229, 0.9) 0%, transparent 55%),
+        linear-gradient(180deg, #f5ddda 0%, #eecac8 30%, #e8bfbe 54%, #f0d0cd 82%, #f5e0dd 100%);
+      color: #3d241f;
+      font-family: 'Archivo', system-ui, -apple-system, 'Segoe UI', sans-serif;
       text-align: center;
     }
-    main { max-width: 420px; display: flex; flex-direction: column; align-items: center; gap: 14px; }
-    .crest { color: #d9b56f; letter-spacing: 0.28em; font-size: 0.78rem; }
-    h1 { margin: 0; font-family: Georgia, serif; font-weight: 500; font-size: 1.8rem; }
-    p { margin: 0; color: #b8b0a2; font-size: 0.9rem; line-height: 1.6; }
+    main {
+      width: min(480px, 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+      padding: 36px 30px;
+      border-radius: 26px;
+      border: 1px solid rgba(82, 50, 43, 0.16);
+      background: rgba(251, 243, 240, 0.84);
+      box-shadow: 0 28px 70px rgba(82, 50, 43, 0.16);
+      backdrop-filter: blur(12px);
+    }
+    .crest {
+      color: #b97463;
+      letter-spacing: 0.24em;
+      font-size: 0.68rem;
+      font-weight: 600;
+      text-transform: uppercase;
+    }
+    .key-icon {
+      width: 58px;
+      height: 58px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      border: 1px solid rgba(82, 50, 43, 0.2);
+      background: rgba(255, 255, 255, 0.6);
+      color: #52322b;
+      font-size: 1.45rem;
+    }
+    h1 {
+      margin: 0;
+      font-family: Georgia, 'Times New Roman', serif;
+      font-weight: 400;
+      font-size: clamp(1.55rem, 5.5vw, 2rem);
+      line-height: 1.08;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+      color: #52322b;
+    }
+    p {
+      margin: 0;
+      color: #64453d;
+      font-size: 0.92rem;
+      line-height: 1.65;
+      font-weight: 300;
+    }
+    p.tip {
+      color: #8b6c63;
+      font-size: 0.8rem;
+    }
     a.cta {
       margin-top: 8px;
       display: inline-flex;
-      padding: 12px 24px;
+      align-items: center;
+      justify-content: center;
+      min-height: 48px;
+      padding: 12px 28px;
       border-radius: 999px;
-      background: linear-gradient(135deg, #f2d79c, #d9b56f);
-      color: #120e07;
+      background: #52322b;
+      color: #fff7f2;
       font-size: 0.78rem;
       font-weight: 600;
-      letter-spacing: 0.1em;
+      letter-spacing: 0.12em;
       text-transform: uppercase;
       text-decoration: none;
+      -webkit-tap-highlight-color: transparent;
     }
+    a.cta:active { transform: scale(0.98); }
   </style>
 </head>
 <body>
   <main>
-    <span class="crest">◆ EPINOIA · STUDIO ACCESS</span>
-    <h1>Opening Studio Sign In…</h1>
-    <p>If you are not redirected automatically, continue to the Studio Dev sign in.</p>
-    <a class="cta" href="/?dev=1">Continue to Studio Sign In</a>
+    <span class="crest">◆ EPINOIA HORIZON · STUDIO ACCESS</span>
+    <span class="key-icon" aria-hidden="true">✦</span>
+    <h1>Opening Studio Access…</h1>
+    <p>Enter your Studio Access Key to open the Dev Studio Panel on this device, then sign in with your Studio Dev account.</p>
+    <a class="cta" href="/?studio=1">Continue to Access Key</a>
+    <p class="tip">On iPad: keep this page bookmarked, enter your key, and triple-tap the EPINOIA logo anywhere on the storefront to reopen this prompt.</p>
   </main>
   <script>
-    location.replace('/?dev=1');
+    window.location.replace('/?studio=1');
   </script>
 </body>
 </html>

@@ -15,9 +15,9 @@
     href="https://fonts.googleapis.com/css2?family=Archivo:wght@100..900&family=Playfair+Display+SC:wght@400;700;900&family=Qwitcher+Grypen:wght@400;700&display=swap"
     rel="stylesheet"
   />
-  <script type="module" crossorigin src="/assets/index-CqqqIkP0.js"></script>
+  <script type="module" crossorigin src="/assets/index-9lFUEvQ4.js"></script>
   <link rel="modulepreload" crossorigin href="/assets/three-DpPj6bij.js">
-  <link rel="stylesheet" crossorigin href="/assets/index-Cgr_m7eo.css">
+  <link rel="stylesheet" crossorigin href="/assets/index-CTt9ETwW.css">
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -955,6 +955,54 @@
         </button>
       </header>
       <div class="modal-body account-body" id="account-content"></div>
+    </div>
+  </dialog>
+
+  <!-- NATIVE MODAL DIALOG: STUDIO ACCESS KEY GATE (iPad / touch unlock before Studio Dev sign in) -->
+  <dialog id="studio-key-dialog" class="modal-dialog studio-key-dialog" closedby="any" aria-labelledby="studio-key-title">
+    <div class="modal-shell">
+      <header class="modal-header">
+        <div>
+          <p class="eyebrow modal-eyebrow">Studio Access · Touch &amp; Key Unlock</p>
+          <h1 id="studio-key-title" class="modal-title">Enter Studio Access Key</h1>
+        </div>
+        <button type="button" class="icon-close-btn" id="close-studio-key-btn" aria-label="Close studio access key entry" autofocus>
+          ✕
+        </button>
+      </header>
+      <form id="studio-key-form" class="modal-body studio-key-body" novalidate>
+        <p class="modal-lead">
+          Open the Dev Studio Panel on iPad or any touch device without a keyboard shortcut. Enter your Studio Access
+          Key, then sign in with your Studio Dev account.
+        </p>
+        <label class="studio-key-field" for="studio-key-input">
+          <span class="control-label">Studio Access Key</span>
+          <div class="studio-key-input-row">
+            <input
+              type="text"
+              id="studio-key-input"
+              name="studioKey"
+              class="luxury-input studio-key-input"
+              autocomplete="off"
+              autocapitalize="characters"
+              autocorrect="off"
+              spellcheck="false"
+              inputmode="text"
+              placeholder="EPINOIA-XXXX"
+              aria-describedby="studio-key-hint studio-key-error"
+            />
+            <button type="submit" class="btn-gold studio-key-submit" id="studio-key-submit">Unlock</button>
+          </div>
+        </label>
+        <p id="studio-key-hint" class="hint studio-key-hint">
+          New device default key: <code>EPINOIA-2026</code> — change it in Dev Panel → Access. On iPad you can also
+          triple-tap the EPINOIA logo in the header to open this key prompt.
+        </p>
+        <p id="studio-key-error" class="form-status studio-key-status" role="alert" aria-live="assertive"></p>
+        <div class="studio-key-actions">
+          <button type="button" class="btn-outline btn-sm" id="studio-key-cancel-btn">Cancel</button>
+        </div>
+      </form>
     </div>
   </dialog>
 
