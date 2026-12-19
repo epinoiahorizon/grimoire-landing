@@ -7,29 +7,31 @@ then enable "EPINOIA Web Bridge". A new "EPINOIA Web" tab appears in the 3D View
 What it does
 ------------
 1. Exports the selected mesh objects (or all visible meshes if nothing is selected) as a
-   web-ready binary .glb into  <project>/public/models/<slug>.glb
+   web-ready binary .glb — works on ANY computer with zero folder setup:
+     • Default: saves to  Documents/EPINOIA Exports/<slug>.glb  (created automatically)
+     • Optional: if you set a local EPINOIA website project folder (one containing
+       "public/"), the .glb is written to  <project>/public/models/<slug>.glb  instead.
    - big backdrop / pedestal props larger than max_size_m (Cylinder, floors…) are skipped
    - heavy meshes are temporarily Weld + Decimate-collapsed to the triangle budget
      (modifiers are removed again afterwards — your .blend is not modified)
    - original materials, colors, textures (embedded), UVs, normals and animations are kept
-2. Adds/updates an entry in  <project>/public/models/manifest.json  so the EPINOIA Dev Panel
-   lists the model under  Products & 3D → Hosted Model Library.
+2. When exporting into a local website project, also updates
+   <project>/public/models/manifest.json for  Products & 3D → Hosted Model Library.
 
-After exporting (project folder defaults to G:\\EpinoiaHJW):
+After exporting (the exact folder is shown in Blender's report & the EPINOIA Web panel):
   • Live site (epinoiahorizon.com): open Dev Panel → Products & 3D → Upload Custom .GLB /
-    .GLTF → Choose .GLB and select the exported file from public/models/ → Apply.
-    (The live site cannot read files from your PC until they are uploaded or published.)
-  • Local dev (http://localhost:5188): open Dev Panel → Products & 3D → Hosted Model Library →
-    ↻ Refresh Library → pick the new model → Apply. Publishing to the live site needs a rebuild.
+    .GLTF → Choose .GLB and pick the exported .glb → Apply. It appears immediately.
+  • Local website project (localhost): Dev Panel → Products & 3D → Hosted Model Library →
+    ↻ Refresh Library → pick the new model → Apply. Publishing to live needs a rebuild.
 """
 
 bl_info = {
     "name": "EPINOIA Web Bridge",
     "author": "EPINOIA",
-    "version": (1, 1),
+    "version": (1, 2),
     "blender": (3, 6, 0),
     "location": "View3D > Sidebar > EPINOIA Web",
-    "description": "Export optimized, material-accurate GLB models straight to the EPINOIA website",
+    "description": "Export optimized, material-accurate GLB models from Blender for the EPINOIA website",
     "category": "Import-Export",
 }
 
@@ -37,13 +39,67 @@ import json
 import os
 import re
 import struct
+import subprocess
 import time
 
 import bpy
 from bpy.props import StringProperty, IntProperty, BoolProperty, FloatProperty
 from bpy_extras.io_utils import ExportHelper  # noqa: F401  (kept for Blender addon conventions)
 
-DEFAULT_PROJECT = os.environ.get("EPINOIA_PROJECT_DIR", r"G:\EpinoiaHJW")
+# Optional overrides (both are opt-in — the defaults work on any computer):
+#   EPINOIA_EXPORT_DIR   → folder used when no local website project is configured
+#   EPINOIA_PROJECT_DIR  → initial value for the optional local website project folder
+DEFAULT_EXPORT_DIR = os.environ.get("EPINOIA_EXPORT_DIR", "").strip()
+DEFAULT_PROJECT = os.environ.get("EPINOIA_PROJECT_DIR", "").strip()
+
+
+def _default_export_dir():
+    """Folder that works on any PC without any project setup: Documents/EPINOIA Exports."""
+    if DEFAULT_EXPORT_DIR:
+        return os.path.abspath(os.path.expanduser(DEFAULT_EXPORT_DIR))
+    home = os.path.expanduser("~")
+    documents = os.path.join(home, "Documents")
+    base = documents if os.path.isdir(documents) else home
+    return os.path.join(base, "EPINOIA Exports")
+
+
+def _resolve_export_targets(project_dir):
+    """Decides where to write the .glb.
+
+    Returns (models_dir, write_manifest, project_used, requested_project).
+    - If a local website project folder is configured and valid (contains public/ or is public/),
+      export to <project>/public/models + update manifest.json.
+    - Otherwise export to the per-user default folder (works on any PC, no setup needed).
+    """
+    requested = (project_dir or "").strip()
+    if requested:
+        candidate = os.path.abspath(bpy.path.abspath(os.path.expanduser(requested)))
+        if os.path.isdir(os.path.join(candidate, "public")):
+            return os.path.join(candidate, "public", "models"), True, candidate, requested
+        if os.path.basename(candidate).lower() == "public" and os.path.isdir(candidate):
+            return os.path.join(candidate, "models"), True, candidate, requested
+    return _default_export_dir(), False, None, requested
+
+
+def _reveal_folder(folder):
+    """Opens a folder in the OS file manager (Explorer / Finder / xdg-open)."""
+    os.makedirs(folder, exist_ok=True)
+    try:
+        if os.name == "nt":
+            os.startfile(folder)  # type: ignore[attr-defined]
+        elif sys_platform() == "darwin":
+            subprocess.Popen(["open", folder])
+        else:
+            subprocess.Popen(["xdg-open", folder])
+        return True
+    except Exception:
+        return False
+
+
+def sys_platform():
+    import sys
+
+    return sys.platform
 
 
 def _slugify(text):
@@ -96,8 +152,8 @@ class EPINOIA_AddonPreferences(bpy.types.AddonPreferences):
     bl_idname = __name__
 
     project_dir: StringProperty(
-        name="EPINOIA Project Folder",
-        description="Folder containing the website project (public/models is written here)",
+        name="Local Project Folder (optional)",
+        description="Optional: folder of a local EPINOIA website project (contains public/). Leave blank to export to Documents/EPINOIA Exports — works on any PC",
         default=DEFAULT_PROJECT,
         subtype="DIR_PATH",
     )
@@ -129,12 +185,17 @@ class EPINOIA_AddonPreferences(bpy.types.AddonPreferences):
     def draw(self, context):
         layout = self.layout
         layout.prop(self, "project_dir")
+        layout.label(text="Leave blank to export to Documents/EPINOIA Exports (works on any PC).", icon="INFO")
+        layout.label(text="Set a local website project folder (with public/) to also update public/models + manifest.", icon="INFO")
         row = layout.row(align=True)
         row.prop(self, "target_tris")
         row.prop(self, "max_size_m")
         layout.prop(self, "weld_before_decimate")
         layout.prop(self, "smooth_decimated")
-        layout.label(text="Output: <project>/public/models/<slug>.glb + manifest.json", icon="INFO")
+        dest, has_manifest, _, _ = _resolve_export_targets(self.project_dir)
+        layout.label(text=f"Export folder: {dest}", icon="FILE_FOLDER")
+        if has_manifest:
+            layout.label(text="Also writes manifest.json for Hosted Model Library.", icon="CHECKMARK")
 
 
 class EPINOIA_OT_export_web(bpy.types.Operator):
@@ -165,15 +226,12 @@ class EPINOIA_OT_export_web(bpy.types.Operator):
 
     def execute(self, context):
         prefs = _prefs(context)
-        project_dir = os.path.abspath(bpy.path.abspath((prefs.project_dir if prefs else DEFAULT_PROJECT) or DEFAULT_PROJECT))
+        project_setting = (prefs.project_dir if prefs else DEFAULT_PROJECT) or ""
+        models_dir, write_manifest, project_used, requested_project = _resolve_export_targets(project_setting)
         max_size = prefs.max_size_m if prefs else 1.0
         weld_first = prefs.weld_before_decimate if prefs else True
         smooth_after = prefs.smooth_decimated if prefs else True
 
-        models_dir = os.path.join(project_dir, "public", "models")
-        if not os.path.isdir(os.path.join(project_dir, "public")):
-            self.report({"ERROR"}, f"EPINOIA project not found at: {project_dir} (set it in Add-on Preferences)")
-            return {"CANCELLED"}
         os.makedirs(models_dir, exist_ok=True)
 
         scene = context.scene
@@ -293,44 +351,82 @@ class EPINOIA_OT_export_web(bpy.types.Operator):
         size_bytes, tris_after = _glb_stats(out_path)
         size_mb = round((size_bytes or 0) / 1024 / 1024, 2)
 
-        # Update manifest.json consumed by the website Dev Panel
-        manifest_path = os.path.join(models_dir, "manifest.json")
-        manifest = {"models": []}
-        if os.path.isfile(manifest_path):
-            try:
-                with open(manifest_path, "r", encoding="utf-8") as fh:
-                    loaded = json.load(fh)
-                if isinstance(loaded, dict) and isinstance(loaded.get("models"), list):
-                    manifest = loaded
-            except Exception:
-                pass
+        manifest_warning = None
+        if write_manifest:
+            # Update manifest.json consumed by the website Dev Panel (local website project only)
+            manifest_path = os.path.join(models_dir, "manifest.json")
+            manifest = {"models": []}
+            if os.path.isfile(manifest_path):
+                try:
+                    with open(manifest_path, "r", encoding="utf-8") as fh:
+                        loaded = json.load(fh)
+                    if isinstance(loaded, dict) and isinstance(loaded.get("models"), list):
+                        manifest = loaded
+                except Exception:
+                    pass
 
-        entry = {
-            "id": slug,
-            "name": self.model_name or slug,
-            "file": f"/models/{filename}",
-            "productId": "",
-            "source": bpy.data.filepath or "Blender scene",
-            "note": f"Blender {bpy.app.version_string} export · {size_mb} MB" + (f" · {tris_after:,} tris" if tris_after else ""),
-            "sizeBytes": size_bytes,
-            "triangles": tris_after,
-            "exportedAt": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
-        }
-        models = [m for m in manifest["models"] if m.get("file") != entry["file"] and m.get("id") != slug]
-        models.insert(0, entry)
-        manifest["models"] = models
-        try:
-            with open(manifest_path, "w", encoding="utf-8") as fh:
-                json.dump(manifest, fh, indent=2)
-        except Exception as exc:
-            self.report({"WARNING"}, f"Model exported but manifest update failed: {exc}")
+            entry = {
+                "id": slug,
+                "name": self.model_name or slug,
+                "file": f"/models/{filename}",
+                "productId": "",
+                "source": bpy.data.filepath or "Blender scene",
+                "note": f"Blender {bpy.app.version_string} export · {size_mb} MB"
+                + (f" · {tris_after:,} tris" if tris_after else ""),
+                "sizeBytes": size_bytes,
+                "triangles": tris_after,
+                "exportedAt": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+            }
+            models = [m for m in manifest["models"] if m.get("file") != entry["file"] and m.get("id") != slug]
+            models.insert(0, entry)
+            manifest["models"] = models
+            try:
+                with open(manifest_path, "w", encoding="utf-8") as fh:
+                    json.dump(manifest, fh, indent=2)
+            except Exception as exc:
+                manifest_warning = exc
 
         note_skipped = f" · skipped props: {', '.join(skipped)}" if skipped else ""
+        display_dir = os.path.normpath(models_dir)
+        if write_manifest:
+            where = "Local project: Dev Panel → Products & 3D → Hosted Model Library → ↻ Refresh Library → pick this model"
+        else:
+            prefix = (
+                f"Project folder not found ({requested_project}) — saved to the default export folder instead. "
+                if requested_project
+                else ""
+            )
+            where = (
+                prefix
+                + "Now open Dev Panel → Products & 3D → Upload Custom .GLB / .GLTF → Choose .GLB and select this file → Apply"
+            )
         self.report(
             {"INFO"},
-            f"Exported {filename} ({size_mb} MB, {tris_after or total_before:,} tris) → {models_dir}. "
-            f"Live site: Dev Panel → Upload Custom .GLB with this file. Localhost: Refresh Hosted Model Library.{note_skipped}",
+            f"Exported {filename} ({size_mb} MB, {tris_after or total_before:,} tris) → {display_dir}. {where}.{note_skipped}",
         )
+        if manifest_warning:
+            self.report({"WARNING"}, f"Model exported but manifest update failed: {manifest_warning}")
+        return {"FINISHED"}
+
+
+class EPINOIA_OT_open_export_folder(bpy.types.Operator):
+    bl_idname = "epinoia.open_export_folder"
+    bl_label = "Open Export Folder"
+    bl_description = "Open the EPINOIA export folder in your file manager"
+    bl_options = {"REGISTER"}
+
+    def execute(self, context):
+        prefs = _prefs(context)
+        models_dir, _, _, _ = _resolve_export_targets((prefs.project_dir if prefs else DEFAULT_PROJECT) or "")
+        try:
+            os.makedirs(models_dir, exist_ok=True)
+        except Exception as exc:
+            self.report({"ERROR"}, f"Could not create export folder: {models_dir} ({exc})")
+            return {"CANCELLED"}
+        if _reveal_folder(models_dir):
+            self.report({"INFO"}, f"Opened export folder: {models_dir}")
+        else:
+            self.report({"INFO"}, f"Export folder: {models_dir}")
         return {"FINISHED"}
 
 
@@ -344,26 +440,34 @@ class EPINOIA_PT_panel(bpy.types.Panel):
     def draw(self, context):
         layout = self.layout
         prefs = _prefs(context)
+        project_setting = ""
         if prefs:
-            layout.prop(prefs, "project_dir", text="Project Folder")
-            col = layout.column(align=True)
-            col.prop(prefs, "target_tris")
-            col.prop(prefs, "max_size_m")
-            col.prop(prefs, "weld_before_decimate")
-            col.prop(prefs, "smooth_decimated")
+            layout.prop(prefs, "project_dir", text="Local Project (optional)")
+            project_setting = prefs.project_dir or ""
+        dest_dir, has_manifest, _, _ = _resolve_export_targets(project_setting)
+        dest_norm = os.path.normpath(dest_dir)
+        box = layout.box()
+        box.label(text="Export folder:", icon="FILE_FOLDER")
+        if len(dest_norm) > 48:
+            box.label(text="…" + dest_norm[-47:])
+        else:
+            box.label(text=dest_norm)
+        box.operator("epinoia.open_export_folder", icon="FILE_FOLDER")
+        if has_manifest:
+            box.label(text="Writes public/models + manifest.json.", icon="CHECKMARK")
+        else:
+            box.label(text="No project folder setup needed.", icon="INFO")
         layout.separator()
         layout.prop(context.scene, "epinoia_export_name", text="Model Name")
         layout.operator("epinoia.export_web", icon="EXPORT")
-        box = layout.box()
-        box.label(text="Project folder defaults to G:\\EpinoiaHJW.", icon="INFO")
-        box.label(text="GLB is saved to public/models/ automatically.", icon="INFO")
-        box.label(text="Live site: upload that .glb in Dev Panel.", icon="INFO")
-        box.label(text="Localhost: Refresh Hosted Model Library.", icon="INFO")
-        box.label(text="Backdrop/pedestal props are skipped.", icon="INFO")
-        box.label(text="Materials, colors & animation are kept.", icon="INFO")
+        tips = layout.box()
+        tips.label(text="After export: Dev Panel → Upload Custom .GLB,", icon="INFO")
+        tips.label(text="pick the .glb from the export folder above.", icon="INFO")
+        tips.label(text="Local project set? Refresh Hosted Model Library.", icon="INFO")
+        tips.label(text="Backdrop props skipped; materials/animation kept.", icon="INFO")
 
 
-classes = (EPINOIA_AddonPreferences, EPINOIA_OT_export_web, EPINOIA_PT_panel)
+classes = (EPINOIA_AddonPreferences, EPINOIA_OT_export_web, EPINOIA_OT_open_export_folder, EPINOIA_PT_panel)
 
 
 def register():
