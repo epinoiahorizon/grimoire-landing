@@ -13,17 +13,20 @@ What it does
      (modifiers are removed again afterwards — your .blend is not modified)
    - original materials, colors, textures (embedded), UVs, normals and animations are kept
 2. Adds/updates an entry in  <project>/public/models/manifest.json  so the EPINOIA Dev Panel
-   shows the model under  Products & 3D → Hosted Model Library.
+   lists the model under  Products & 3D → Hosted Model Library.
 
-After exporting (for local dev at http://localhost:5188): open Dev Panel → Products & 3D →
-pick the product → choose the new model in "Hosted Model Library" → Apply.
-For production (epinoiahorizon.com) the updated public/ folder needs a rebuild & deploy.
+After exporting (project folder defaults to G:\\EpinoiaHJW):
+  • Live site (epinoiahorizon.com): open Dev Panel → Products & 3D → Upload Custom .GLB /
+    .GLTF → Choose .GLB and select the exported file from public/models/ → Apply.
+    (The live site cannot read files from your PC until they are uploaded or published.)
+  • Local dev (http://localhost:5188): open Dev Panel → Products & 3D → Hosted Model Library →
+    ↻ Refresh Library → pick the new model → Apply. Publishing to the live site needs a rebuild.
 """
 
 bl_info = {
     "name": "EPINOIA Web Bridge",
     "author": "EPINOIA",
-    "version": (1, 0),
+    "version": (1, 1),
     "blender": (3, 6, 0),
     "location": "View3D > Sidebar > EPINOIA Web",
     "description": "Export optimized, material-accurate GLB models straight to the EPINOIA website",
@@ -326,7 +329,7 @@ class EPINOIA_OT_export_web(bpy.types.Operator):
         self.report(
             {"INFO"},
             f"Exported {filename} ({size_mb} MB, {tris_after or total_before:,} tris) → {models_dir}. "
-            f"Refresh Dev Panel → Products & 3D → Hosted Model Library.{note_skipped}",
+            f"Live site: Dev Panel → Upload Custom .GLB with this file. Localhost: Refresh Hosted Model Library.{note_skipped}",
         )
         return {"FINISHED"}
 
@@ -342,7 +345,7 @@ class EPINOIA_PT_panel(bpy.types.Panel):
         layout = self.layout
         prefs = _prefs(context)
         if prefs:
-            layout.prop(prefs, "project_dir", text="Project")
+            layout.prop(prefs, "project_dir", text="Project Folder")
             col = layout.column(align=True)
             col.prop(prefs, "target_tris")
             col.prop(prefs, "max_size_m")
@@ -352,7 +355,10 @@ class EPINOIA_PT_panel(bpy.types.Panel):
         layout.prop(context.scene, "epinoia_export_name", text="Model Name")
         layout.operator("epinoia.export_web", icon="EXPORT")
         box = layout.box()
-        box.label(text="Select your jewelry meshes first.", icon="INFO")
+        box.label(text="Project folder defaults to G:\\EpinoiaHJW.", icon="INFO")
+        box.label(text="GLB is saved to public/models/ automatically.", icon="INFO")
+        box.label(text="Live site: upload that .glb in Dev Panel.", icon="INFO")
+        box.label(text="Localhost: Refresh Hosted Model Library.", icon="INFO")
         box.label(text="Backdrop/pedestal props are skipped.", icon="INFO")
         box.label(text="Materials, colors & animation are kept.", icon="INFO")
 
