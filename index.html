@@ -15,9 +15,9 @@
     href="https://fonts.googleapis.com/css2?family=Archivo:wght@100..900&family=Playfair+Display+SC:wght@400;700;900&family=Qwitcher+Grypen:wght@400;700&display=swap"
     rel="stylesheet"
   />
-  <script type="module" crossorigin src="/assets/index-Wpn1y3Nd.js"></script>
+  <script type="module" crossorigin src="/assets/index-QiNM5S4T.js"></script>
   <link rel="modulepreload" crossorigin href="/assets/three-DpPj6bij.js">
-  <link rel="stylesheet" crossorigin href="/assets/index-DSqf8cQX.css">
+  <link rel="stylesheet" crossorigin href="/assets/index-mR9WpGoP.css">
 </head>
 <body>
   <a class="skip-link" href="/" data-scroll-to="main-content" data-focus-target="main-content">Skip to main content</a>
@@ -570,7 +570,12 @@
             </div>
           </div>
 
-          <button type="submit" class="btn-gold btn-full">Send Commission Request</button>
+          <button type="submit" class="btn-gold btn-full" id="send-commission-btn">Send Commission Request</button>
+          <p class="concierge-email-note">
+            Sends your brief to
+            <a href="mailto:virtueinnov8@gmail.com?subject=Commission%20Request" id="concierge-email-link">virtueinnov8@gmail.com</a>
+            via your email app.
+          </p>
           <p id="concierge-status" class="form-status" role="status" aria-live="polite"></p>
         </form>
       </div>
@@ -586,6 +591,11 @@
         </div>
         <p class="footer-copy">
           Hand-finished jewelry &amp; sculpture · Custom animated characters · Live 360° 3D preview · Insured worldwide delivery
+        </p>
+        <p class="footer-legal">
+          <a href="/privacy.html" target="_blank" rel="noopener">Privacy Policy</a>
+          <span aria-hidden="true">·</span>
+          <a href="mailto:virtueinnov8@gmail.com">virtueinnov8@gmail.com</a>
         </p>
       </div>
 
@@ -841,6 +851,12 @@
       <div class="modal-body auth-body">
         <p class="auth-context-note" id="auth-context-note" hidden></p>
 
+        <div class="auth-google" id="auth-google-block" hidden>
+          <div class="auth-google-btn" id="auth-google-btn"></div>
+          <p class="auth-google-help" id="auth-google-help" hidden></p>
+          <div class="auth-divider" aria-hidden="true"><span>or continue with email</span></div>
+        </div>
+
         <div class="auth-tabs" id="auth-tabs" role="group" aria-label="Choose sign in or registration">
           <button type="button" class="auth-tab is-active" id="auth-tab-login" aria-pressed="true">Sign In</button>
           <button type="button" class="auth-tab" id="auth-tab-register" aria-pressed="false">Create Client Account</button>
@@ -963,6 +979,10 @@
         </form>
 
         <p id="auth-status" class="form-status auth-status" role="status" aria-live="polite"></p>
+        <p class="auth-legal">
+          By continuing you agree to our
+          <a href="/privacy.html" target="_blank" rel="noopener">Privacy Policy</a>.
+        </p>
       </div>
     </div>
   </dialog>

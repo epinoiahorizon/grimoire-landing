@@ -6,15 +6,20 @@ then enable "EPINOIA Web Bridge". A new "EPINOIA Web" tab appears in the 3D View
 
 What it does
 ------------
-1. Exports the selected mesh objects (or all visible meshes if nothing is selected) as a
-   web-ready binary .glb — works on ANY computer with zero folder setup:
+1. Exports the selected mesh objects — plus any visible child/grandchild meshes parented
+   underneath them — as a web-ready binary .glb (all visible meshes if nothing is
+   selected). Works on ANY computer with zero folder setup:
      • Default: saves to  Documents/EPINOIA Exports/<slug>.glb  (created automatically)
      • Optional: if you set a local EPINOIA website project folder (one containing
        "public/"), the .glb is written to  <project>/public/models/<slug>.glb  instead.
+   - unselected parent meshes are NOT pulled into the export (only Empties/transforms),
+     so exporting one piece from a scene with multi-million-triangle parents stays small
    - big backdrop / pedestal props larger than max_size_m (Cylinder, floors…) are skipped
    - heavy meshes are temporarily Weld + Decimate-collapsed to the triangle budget
      (modifiers are removed again afterwards — your .blend is not modified)
-   - original materials, colors, textures (embedded), UVs, normals and animations are kept
+   - original materials, colors, textures (embedded), UVs, normals are kept
+   - "Export Animations" can be unticked in the export dialog for a static, smaller .glb
+     (no action baking; the website will not auto-play motion)
 2. When exporting into a local website project, also updates
    <project>/public/models/manifest.json for  Products & 3D → Hosted Model Library.
 
@@ -28,7 +33,7 @@ After exporting (the exact folder is shown in Blender's report & the EPINOIA Web
 bl_info = {
     "name": "EPINOIA Web Bridge",
     "author": "EPINOIA",
-    "version": (1, 2),
+    "version": (1, 3),
     "blender": (3, 6, 0),
     "location": "View3D > Sidebar > EPINOIA Web",
     "description": "Export optimized, material-accurate GLB models from Blender for the EPINOIA website",
@@ -45,6 +50,7 @@ import time
 import bpy
 from bpy.props import StringProperty, IntProperty, BoolProperty, FloatProperty
 from bpy_extras.io_utils import ExportHelper  # noqa: F401  (kept for Blender addon conventions)
+from mathutils import Vector
 
 # Optional overrides (both are opt-in — the defaults work on any computer):
 #   EPINOIA_EXPORT_DIR   → folder used when no local website project is configured
@@ -119,6 +125,52 @@ def _triangle_estimate(obj):
         return 0
 
 
+def _world_dims(obj):
+    """Real world-space bounding-box size (X, Y, Z) of an object.
+
+    Uses the full world matrix (object scale * parent scale) once — multiplying
+    obj.dimensions by matrix_world.to_scale() double-counted the object scale.
+    """
+    try:
+        corners = obj.bound_box
+        if not corners:
+            return (0.0, 0.0, 0.0)
+        mw = obj.matrix_world
+        xs, ys, zs = [], [], []
+        for corner in corners:
+            p = mw @ Vector(corner)
+            xs.append(p.x)
+            ys.append(p.y)
+            zs.append(p.z)
+        return (max(xs) - min(xs), max(ys) - min(ys), max(zs) - min(zs))
+    except Exception:
+        try:
+            return tuple(abs(float(v)) for v in obj.dimensions)
+        except Exception:
+            return (0.0, 0.0, 0.0)
+
+
+def _iter_descendants(obj):
+    """All objects below obj in the hierarchy (children, grandchildren, ...)."""
+    result = []
+    stack = list(obj.children)
+    while stack:
+        child = stack.pop(0)
+        result.append(child)
+        stack.extend(child.children)
+    return result
+
+
+def _deselect_all(view_layer):
+    """Clears the selection without relying on bpy.ops context/poll."""
+    for obj in view_layer.objects:
+        try:
+            if obj.select_get(view_layer=view_layer):
+                obj.select_set(False)
+        except Exception:
+            pass
+
+
 def _glb_stats(filepath):
     """Reads triangle count & byte size from the exported GLB."""
     try:
@@ -181,6 +233,11 @@ class EPINOIA_AddonPreferences(bpy.types.AddonPreferences):
         description="Force smooth shading on decimated meshes so metal stays clean",
         default=True,
     )
+    export_animations: BoolProperty(
+        name="Export Animations",
+        description="Bake and export actions/keyframes. Turn off for a static model: faster export, much smaller .glb, and the website will not auto-play motion",
+        default=True,
+    )
 
     def draw(self, context):
         layout = self.layout
@@ -192,6 +249,7 @@ class EPINOIA_AddonPreferences(bpy.types.AddonPreferences):
         row.prop(self, "max_size_m")
         layout.prop(self, "weld_before_decimate")
         layout.prop(self, "smooth_decimated")
+        layout.prop(self, "export_animations")
         dest, has_manifest, _, _ = _resolve_export_targets(self.project_dir)
         layout.label(text=f"Export folder: {dest}", icon="FILE_FOLDER")
         if has_manifest:
@@ -204,25 +262,40 @@ class EPINOIA_OT_export_web(bpy.types.Operator):
     bl_description = "Optimize selected jewelry meshes and export them into the EPINOIA website model library"
     bl_options = {"REGISTER"}
 
-    model_name: StringProperty(name="Model Name", default="")
-    file_slug: StringProperty(name="File Slug", default="")
+    model_name: StringProperty(
+        name="Model Name",
+        description="Display name in the website; the file name is derived from this unless File Slug is filled in",
+        default="",
+    )
+    file_slug: StringProperty(
+        name="File Slug (optional)",
+        description="Optional file name override. Leave empty to auto-generate from Model Name",
+        default="",
+    )
     target_tris: IntProperty(name="Triangle Budget", default=380000, min=5000, max=20000000)
+    export_animations: BoolProperty(
+        name="Export Animations (bake actions)",
+        description="Uncheck for a static model — avoids baking keyframes (faster, smaller file, no auto-played motion on the site)",
+        default=True,
+    )
 
     def invoke(self, context, event):
         prefs = _prefs(context)
         if not self.model_name:
             self.model_name = getattr(context.scene, "epinoia_export_name", "") or "Jewelry Model"
-        if not self.file_slug:
-            self.file_slug = _slugify(self.model_name)
+        # Leave file_slug empty on purpose: execute() derives it from the final
+        # model_name, so renaming the model in this dialog also renames the file.
         if prefs:
             self.target_tris = prefs.target_tris
-        return context.window_manager.invoke_props_dialog(self, width=360)
+            self.export_animations = prefs.export_animations
+        return context.window_manager.invoke_props_dialog(self, width=380)
 
     def draw(self, context):
         layout = self.layout
         layout.prop(self, "model_name")
         layout.prop(self, "file_slug")
         layout.prop(self, "target_tris")
+        layout.prop(self, "export_animations")
 
     def execute(self, context):
         prefs = _prefs(context)
@@ -231,47 +304,105 @@ class EPINOIA_OT_export_web(bpy.types.Operator):
         max_size = prefs.max_size_m if prefs else 1.0
         weld_first = prefs.weld_before_decimate if prefs else True
         smooth_after = prefs.smooth_decimated if prefs else True
+        do_animations = bool(self.export_animations)
 
-        os.makedirs(models_dir, exist_ok=True)
+        if context.mode != "OBJECT":
+            self.report(
+                {"ERROR"},
+                f"EPINOIA export only works in Object Mode (current mode: {context.mode}). "
+                "Switch to Object Mode and try again.",
+            )
+            return {"CANCELLED"}
+
+        try:
+            os.makedirs(models_dir, exist_ok=True)
+        except Exception as exc:
+            self.report({"ERROR"}, f"Could not create export folder: {models_dir} ({exc})")
+            return {"CANCELLED"}
 
         scene = context.scene
         view_layer = context.view_layer
-        candidates = [o for o in context.selected_objects if o.type == "MESH"]
+
+        # Selected meshes — plus every visible mesh parented underneath them, so
+        # selecting a parent piece never silently drops its child parts.
+        selected = list(context.selected_objects)
+        candidates = [o for o in selected if o.type == "MESH"]
+        explicit = bool(selected)  # user picked something (mesh or parent/Empty) on purpose
+        seen = {o.name for o in candidates}
+        for src in selected:
+            for child in _iter_descendants(src):
+                if child.type != "MESH" or child.name in seen:
+                    continue
+                # Viewport-visible children count even if their "hide render" (camera) flag is
+                # off — artists often keep helper/anchor groups out of renders but still want
+                # them exported (e.g. selecting the parent Empty of a grouped model).
+                if child.visible_get():
+                    candidates.append(child)
+                    seen.add(child.name)
         if not candidates:
-            candidates = [o for o in scene.objects if o.type == "MESH" and o.visible_get() and not o.hide_render]
+            # Nothing selected -> fall back to every visible mesh in the scene.
+            explicit = False
+            candidates = [o for o in scene.objects if o.type == "MESH" and o.visible_get()]
         if not candidates:
             self.report({"ERROR"}, "No mesh objects to export — select your jewelry meshes first.")
             return {"CANCELLED"}
 
-        # Never export backdrop / pedestal props larger than max_size
-        targets = []
+        # Size filter. An explicit selection is always exported as picked: scenes are modelled
+        # at wildly different unit scales (metres, centimetres, 90x "pixel" units...), so a fixed
+        # metre limit wrongly threw away perfectly good jewelry. Only the automatic fallback
+        # (nothing selected) skips backdrop props that are clearly larger than the rest:
+        # limit = max(max_size_m, 4 x median piece size).
         skipped = []
-        for obj in candidates:
-            dims = [abs(v) * s for v, s in zip(obj.dimensions, obj.matrix_world.to_scale())] if obj.dimensions else [0, 0, 0]
-            if max(dims) > max_size:
-                skipped.append(obj.name)
-            else:
-                targets.append(obj)
+        if explicit:
+            targets = list(candidates)
+        else:
+            dims_by = {o.name: max(_world_dims(o)) for o in candidates}
+            sizes = sorted(v for v in dims_by.values() if v > 0)
+            limit = max_size
+            if sizes:
+                limit = max(max_size, 4.0 * sizes[len(sizes) // 2])
+            targets = [o for o in candidates if dims_by.get(o.name, 0.0) <= limit]
+            skipped = [o.name for o in candidates if dims_by.get(o.name, 0.0) > limit]
         if not targets:
-            self.report({"ERROR"}, "Every selected mesh is larger than 'Skip Props Larger Than' — select the jewelry meshes.")
+            self.report(
+                {"ERROR"},
+                "No mesh objects to export — select your jewelry meshes first (or raise "
+                "'Skip Props Larger Than' in the add-on preferences).",
+            )
             return {"CANCELLED"}
 
         tris_before = {o.name: _triangle_estimate(o) for o in targets}
         total_before = sum(tris_before.values())
-        ratio = min(1.0, float(self.target_tris) / float(total_before)) if total_before > 0 else 1.0
+        # Small meshes (<= 8000 tris) are never decimated, so budget the heavy ones around them.
+        small_tris = sum(t for t in tris_before.values() if t <= 8000)
+        heavy_tris = total_before - small_tris
+        if heavy_tris > 0 and total_before > self.target_tris:
+            ratio = max(0.005, min(1.0, float(self.target_tris - small_tris) / float(heavy_tris)))
+        else:
+            ratio = 1.0
 
         added_mods = []
+        orig_smooth = {}
+        tmp_path = None
         prev_active = view_layer.objects.active
         prev_selection = list(context.selected_objects)
 
-        # Keep full hierarchy: include parents (Empties) so transforms & animations resolve
+        # Keep the full hierarchy: ancestors (Empties) so transforms/animations resolve,
+        # plus non-mesh descendants that belong to the selected pieces.
         export_objects = list(targets)
         for obj in list(targets):
+            # Only NON-mesh ancestors are added: an unselected mesh parent would be exported
+            # at full resolution (e.g. a 7M-triangle parent around a 1M-triangle piece), which
+            # bloated the .glb to hundreds of MB. glTF bakes world transforms for objects whose
+            # parent is not exported, so child pieces keep their exact position.
             parent = obj.parent
             while parent is not None:
-                if parent not in export_objects:
+                if parent.type != "MESH" and parent not in export_objects:
                     export_objects.append(parent)
                 parent = parent.parent
+            for child in _iter_descendants(obj):
+                if child.type != "MESH" and child not in export_objects:
+                    export_objects.append(child)
 
         try:
             if ratio < 0.999:
@@ -288,21 +419,36 @@ class EPINOIA_OT_export_web(bpy.types.Operator):
                     dec.ratio = ratio
                     dec.use_collapse_triangulate = True
                     added_mods.append((obj, dec))
-            # Select only export objects for the exporter
-            bpy.ops.object.select_all(action="DESELECT")
+                    if smooth_after:
+                        # Smooth shading only for the decimated meshes, and only for this export
+                        # (original flags are restored in finally).
+                        try:
+                            orig_smooth[obj.name] = [bool(p.use_smooth) for p in obj.data.polygons]
+                            for poly in obj.data.polygons:
+                                poly.use_smooth = True
+                            obj.data.update()
+                        except Exception:
+                            orig_smooth.pop(obj.name, None)
+            # Select only export objects (direct select_set avoids bpy.ops context/poll issues)
+            _deselect_all(view_layer)
             for obj in export_objects:
-                obj.select_set(True)
+                try:
+                    obj.select_set(True)
+                except Exception:
+                    pass
 
             slug = _slugify(self.file_slug or self.model_name or "model")
             filename = f"{slug}.glb"
             out_path = os.path.join(models_dir, filename)
+            tmp_path = os.path.join(models_dir, f".{slug}.exporting.glb")
 
             kwargs = dict(
-                filepath=out_path,
+                filepath=tmp_path,
                 export_format="GLB",
                 use_selection=True,
+                use_active_scene=True,  # do not pull selected objects from other scenes in the .blend
                 export_apply=True,
-                export_animations=True,
+                export_animations=do_animations,
                 export_skins=True,
                 export_morph=True,
                 export_cameras=False,
@@ -318,13 +464,22 @@ class EPINOIA_OT_export_web(bpy.types.Operator):
                 bpy.ops.export_scene.gltf(**kwargs)
             except TypeError:
                 bpy.ops.export_scene.gltf(
-                    filepath=out_path,
+                    filepath=tmp_path,
                     export_format="GLB",
                     use_selection=True,
+                    use_active_scene=True,
                     export_apply=True,
-                    export_animations=True,
+                    export_animations=do_animations,
                 )
+            if not os.path.isfile(tmp_path) or os.path.getsize(tmp_path) < 20:
+                raise RuntimeError("glTF exporter did not write a valid .glb file")
+            os.replace(tmp_path, out_path)  # atomic: an old export is never left half-overwritten
         except Exception as exc:
+            try:
+                if tmp_path and os.path.isfile(tmp_path):
+                    os.remove(tmp_path)
+            except Exception:
+                pass
             self.report({"ERROR"}, f"Export failed: {exc}")
             return {"CANCELLED"}
         finally:
@@ -333,20 +488,27 @@ class EPINOIA_OT_export_web(bpy.types.Operator):
                     obj.modifiers.remove(mod)
                 except Exception:
                     pass
-            if smooth_after and ratio < 0.999:
-                for obj in targets:
-                    try:
-                        for poly in obj.data.polygons:
-                            poly.use_smooth = True
-                    except Exception:
-                        pass
-            bpy.ops.object.select_all(action="DESELECT")
+            # Restore the original shading flags that were forced smooth for this export.
+            for name, flags in orig_smooth.items():
+                obj = bpy.data.objects.get(name)
+                if obj is None or obj.type != "MESH":
+                    continue
+                try:
+                    for poly, flag in zip(obj.data.polygons, flags):
+                        poly.use_smooth = flag
+                    obj.data.update()
+                except Exception:
+                    pass
+            _deselect_all(view_layer)
             for obj in prev_selection:
                 try:
                     obj.select_set(True)
                 except Exception:
                     pass
-            view_layer.objects.active = prev_active
+            try:
+                view_layer.objects.active = prev_active
+            except Exception:
+                pass
 
         size_bytes, tris_after = _glb_stats(out_path)
         size_mb = round((size_bytes or 0) / 1024 / 1024, 2)
@@ -464,7 +626,8 @@ class EPINOIA_PT_panel(bpy.types.Panel):
         tips.label(text="After export: Dev Panel → Upload Custom .GLB,", icon="INFO")
         tips.label(text="pick the .glb from the export folder above.", icon="INFO")
         tips.label(text="Local project set? Refresh Hosted Model Library.", icon="INFO")
-        tips.label(text="Backdrop props skipped; materials/animation kept.", icon="INFO")
+        tips.label(text="Backdrop props skipped; child parts included.", icon="INFO")
+        tips.label(text="Untick 'Export Animations' in the dialog for a static .glb.", icon="INFO")
 
 
 classes = (EPINOIA_AddonPreferences, EPINOIA_OT_export_web, EPINOIA_OT_open_export_folder, EPINOIA_PT_panel)
