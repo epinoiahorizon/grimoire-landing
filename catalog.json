@@ -12,14 +12,14 @@
     "shippingBanner": "Insured worldwide delivery on physical works · Secure cloud handoff for digital commissions",
     "hideDevButton": false,
     "theme": {
-      "preset": "blush",
-      "bgTop": "#f5ddda",
-      "bgMid": "#e9c2c1",
-      "bgBottom": "#f5e0dd",
-      "ink": "#3d241f",
-      "heading": "#52322b",
-      "accent": "#b97463",
-      "surface": "#fbf3f0"
+      "preset": "pearl",
+      "bgTop": "#eef1f6",
+      "bgMid": "#d6dde7",
+      "bgBottom": "#edf1f6",
+      "ink": "#262e3b",
+      "heading": "#333d50",
+      "accent": "#7d8fa8",
+      "surface": "#f9fbfd"
     }
   },
   "metals": [
@@ -317,5 +317,5 @@
     }
   ],
   "catalogVersion": 3,
-  "publishedAt": "2026-12-22T13:59:02.572Z"
+  "publishedAt": "2026-12-22T14:00:05.061Z"
 }
