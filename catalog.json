@@ -347,23 +347,23 @@
       "defaultGem": "diamond",
       "proceduralType": "pendant-teardrop",
       "modelUrl": "",
-      "modelFileKey": "glb-mxz1vsg5-xbgm0",
+      "modelFileKey": "glb-mxz1y13l-esws5",
       "modelFileName": "vajra.glb",
       "modelStats": {
         "format": "GLB",
         "fileName": "vajra.glb",
-        "sizeBytes": 12575132,
-        "hash": "aafdff90278c0e3071d0137e40547f1b47c2f6be91db89f634d319fa17119eb6",
-        "uploadedAt": "2026-12-22T18:41:44.299Z",
-        "triangles": 379848,
-        "vertices": 250731,
+        "sizeBytes": 12570172,
+        "hash": "0ae5b0a046b4ef4b03d07f0a655e0d7d31c5b0854879a8e6571ef1c7854d2b31",
+        "uploadedAt": "2026-12-22T18:43:29.694Z",
+        "triangles": 379788,
+        "vertices": 250562,
         "materials": 3,
         "textures": 0,
         "animations": 0,
         "bounds": {
           "width": 3.589,
           "height": 1.334,
-          "depth": 3.589
+          "depth": 3.93
         },
         "generator": "Khronos glTF Blender I/O v5.2.39"
       },
@@ -391,5 +391,5 @@
     }
   ],
   "catalogVersion": 3,
-  "publishedAt": "2026-12-22T18:41:49.835Z"
+  "publishedAt": "2026-12-22T18:43:34.364Z"
 }
