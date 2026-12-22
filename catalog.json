@@ -213,7 +213,7 @@
       "subtitle": "Brass Yellow & White w/ Ruby Stone",
       "category": "bracelet",
       "categoryLabel": "Bracelets",
-      "basePrice": 350,
+      "basePrice": 450,
       "badge": "New Arrival",
       "defaultMetal": "gold-18k",
       "defaultGem": "ruby",
@@ -317,5 +317,5 @@
     }
   ],
   "catalogVersion": 3,
-  "publishedAt": "2026-12-22T16:49:06.933Z"
+  "publishedAt": "2026-12-22T16:49:26.404Z"
 }
