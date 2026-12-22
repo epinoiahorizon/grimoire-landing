@@ -231,7 +231,7 @@
         "finish": "Hand-burnished high polish",
         "animation": "Animated showcase loop (live GLB)"
       },
-      "description": "A fluid open cuff in warm 18K gold and sculpted silver, its twin spines curving up to a polished heart medallion set with a pigeon-blood ruby — in motion with its own live showcase animation."
+      "description": ""
     },
     {
       "modelUrl": "/models/divine-anchor.glb",
@@ -448,5 +448,5 @@
     }
   ],
   "catalogVersion": 3,
-  "publishedAt": "2026-12-22T18:51:12.796Z"
+  "publishedAt": "2026-12-22T18:51:21.156Z"
 }
