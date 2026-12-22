@@ -347,9 +347,26 @@
       "defaultGem": "diamond",
       "proceduralType": "pendant-teardrop",
       "modelUrl": "",
-      "modelFileKey": "",
-      "modelFileName": "",
-      "modelStats": null,
+      "modelFileKey": "glb-mxz1itsk-gsdq3",
+      "modelFileName": "vajra.glb",
+      "modelStats": {
+        "format": "GLB",
+        "fileName": "vajra.glb",
+        "sizeBytes": 12590928,
+        "hash": "9079739928071a333f04b146dcd488c1286adc4aa10be728b4585bf0615f6bdb",
+        "uploadedAt": "2026-12-22T18:31:39.743Z",
+        "triangles": 379847,
+        "vertices": 250972,
+        "materials": 1,
+        "textures": 0,
+        "animations": 0,
+        "bounds": {
+          "width": 3.589,
+          "height": 1.334,
+          "depth": 3.589
+        },
+        "generator": "Khronos glTF Blender I/O v5.2.39"
+      },
       "keepOriginalMaterials": true,
       "modelTransform": {
         "scale": 1,
@@ -374,5 +391,5 @@
     }
   ],
   "catalogVersion": 3,
-  "publishedAt": "2026-12-22T18:31:17.296Z"
+  "publishedAt": "2026-12-22T18:31:45.062Z"
 }
