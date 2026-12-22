@@ -42,7 +42,7 @@ website (epinoiahorizon.com) by itself. To make a new export appear:
 bl_info = {
     "name": "EPINOIA Web Bridge",
     "author": "EPINOIA",
-    "version": (1, 3),
+    "version": (1, 4),
     "blender": (3, 6, 0),
     "location": "View3D > Sidebar > EPINOIA Web",
     "description": "Export optimized, material-accurate GLB models from Blender for the EPINOIA website",
