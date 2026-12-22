@@ -72,10 +72,10 @@
     {
       "id": "diamond",
       "name": "D-Flawless Diamond",
-      "shortName": "",
-      "swatch": "radial-gradient(circle at 32% 30%, #ffffff 0%, #d8ecff 45%, #8ea4bc 100%)",
-      "color": 16777215,
-      "attenuationColor": 16054783,
+      "shortName": "Obsidian",
+      "swatch": "radial-gradient(circle at 32% 30%, #ffffff 0%, #000000 52%, #090a12 100%)",
+      "color": 0,
+      "attenuationColor": 0,
       "attenuationDistance": 4,
       "ior": 2.417,
       "dispersion": 0.95,
@@ -317,5 +317,5 @@
     }
   ],
   "catalogVersion": 3,
-  "publishedAt": "2026-12-22T16:57:43.370Z"
+  "publishedAt": "2026-12-22T16:58:02.314Z"
 }
