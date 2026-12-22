@@ -335,7 +335,7 @@
     {
       "id": "piece-mxz1fu8k",
       "name": "Vajra",
-      "subtitle": "Fine Jewelry · Sculpture · Character Commission",
+      "subtitle": "Fine Jewelry ",
       "category": "pendant",
       "categoryLabel": "Pendants",
       "basePrice": 1950,
@@ -374,5 +374,5 @@
     }
   ],
   "catalogVersion": 3,
-  "publishedAt": "2026-12-22T18:30:01.192Z"
+  "publishedAt": "2026-12-22T18:30:10.894Z"
 }
