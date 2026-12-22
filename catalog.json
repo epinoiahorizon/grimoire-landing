@@ -172,7 +172,7 @@
       "subtitle": "Architectural Torque · Channel-Set Pavé Spine",
       "category": "bracelet",
       "categoryLabel": "Bracelets",
-      "basePrice": 0,
+      "basePrice": 105,
       "badge": "New Atelier",
       "defaultMetal": "rose-18k",
       "defaultGem": "diamond",
@@ -317,5 +317,5 @@
     }
   ],
   "catalogVersion": 3,
-  "publishedAt": "2026-12-22T16:37:40.210Z"
+  "publishedAt": "2026-12-22T16:38:09.797Z"
 }
