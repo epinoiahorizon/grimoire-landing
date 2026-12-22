@@ -393,9 +393,9 @@
       "id": "piece-mxz2444s",
       "name": "Self Being Sculpt",
       "subtitle": "· Sculpture · ",
-      "category": "pendant",
-      "categoryLabel": "Pendants",
-      "basePrice": 1950,
+      "category": "sculpture",
+      "categoryLabel": "Sculptures",
+      "basePrice": 0,
       "badge": "New Drop",
       "featuredInHero": false,
       "sku": "EP-006",
@@ -431,5 +431,5 @@
     }
   ],
   "catalogVersion": 3,
-  "publishedAt": "2026-12-22T18:48:56.815Z"
+  "publishedAt": "2026-12-22T18:49:06.384Z"
 }
