@@ -26,7 +26,7 @@
     {
       "id": "gold-18k",
       "name": "18K Champagne Gold",
-      "shortName": "Yellow Brass Gold Platted",
+      "shortName": "Yellow & White Brass Gold Platted",
       "swatch": "linear-gradient(135deg, #f6e2a7 0%, #cfa152 55%, #8a6423 100%)",
       "color": 15254650,
       "metalness": 1,
@@ -48,7 +48,7 @@
     {
       "id": "platinum-950",
       "name": "950 Sovereign Platinum",
-      "shortName": "White Brass",
+      "shortName": "",
       "swatch": "linear-gradient(135deg, #ffffff 0%, #cfd6df 55%, #7f8794 100%)",
       "color": 15133680,
       "metalness": 1,
@@ -317,5 +317,5 @@
     }
   ],
   "catalogVersion": 3,
-  "publishedAt": "2026-12-22T16:32:17.111Z"
+  "publishedAt": "2026-12-22T16:32:36.920Z"
 }
