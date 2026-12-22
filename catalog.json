@@ -88,7 +88,7 @@
     {
       "id": "sapphire",
       "name": "Royal Ceylon Sapphire",
-      "shortName": "",
+      "shortName": "Moon Stone",
       "swatch": "radial-gradient(circle at 32% 30%, #6ea8ff 0%, #1947c2 52%, #071952 100%)",
       "color": 4554239,
       "attenuationColor": 732572,
@@ -374,5 +374,5 @@
     }
   ],
   "catalogVersion": 3,
-  "publishedAt": "2026-12-22T18:31:03.475Z"
+  "publishedAt": "2026-12-22T18:31:17.296Z"
 }
