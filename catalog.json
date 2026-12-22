@@ -402,11 +402,28 @@
       "edition": "",
       "defaultMetal": "gold-18k",
       "defaultGem": "diamond",
-      "proceduralType": "pendant-teardrop",
+      "proceduralType": "sculpture-totem",
       "modelUrl": "",
-      "modelFileKey": "",
-      "modelFileName": "",
-      "modelStats": null,
+      "modelFileKey": "glb-mxz25lqb-2r2us",
+      "modelFileName": "selfbeing.glb",
+      "modelStats": {
+        "format": "GLB",
+        "fileName": "selfbeing.glb",
+        "sizeBytes": 19516136,
+        "hash": "2ff6da05f2bea670c5e354d68fc7bf326eddac3c240d2ba85cb5c7193403ddaf",
+        "uploadedAt": "2026-12-22T18:49:17.881Z",
+        "triangles": 379999,
+        "vertices": 622939,
+        "materials": 2,
+        "textures": 0,
+        "animations": 0,
+        "bounds": {
+          "width": 9.906,
+          "height": 5.654,
+          "depth": 15.773
+        },
+        "generator": "Khronos glTF Blender I/O v5.2.39"
+      },
       "keepOriginalMaterials": true,
       "modelTransform": {
         "scale": 1,
@@ -431,5 +448,5 @@
     }
   ],
   "catalogVersion": 3,
-  "publishedAt": "2026-12-22T18:49:06.384Z"
+  "publishedAt": "2026-12-22T18:49:27.704Z"
 }
