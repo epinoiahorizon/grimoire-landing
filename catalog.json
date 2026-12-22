@@ -235,9 +235,26 @@
     },
     {
       "modelUrl": "/models/divine-anchor.glb",
-      "modelFileKey": "",
-      "modelFileName": "",
-      "modelStats": null,
+      "modelFileKey": "glb-mxyyu5ad-jzoro",
+      "modelFileName": "divine-anchor1.glb",
+      "modelStats": {
+        "format": "GLB",
+        "fileName": "divine-anchor1.glb",
+        "sizeBytes": 10614760,
+        "hash": "68ed9f00d43f8c092899eec5a74cba84ebf0629792d22a6abb84b41ac8a180df",
+        "uploadedAt": "2026-12-22T17:15:58.261Z",
+        "triangles": 40281,
+        "vertices": 29832,
+        "materials": 8,
+        "textures": 6,
+        "animations": 0,
+        "bounds": {
+          "width": 2.287,
+          "height": 0.142,
+          "depth": 0.634
+        },
+        "generator": "Khronos glTF Blender I/O v5.2.39"
+      },
       "keepOriginalMaterials": true,
       "featuredInHero": true,
       "sku": "EP-003",
@@ -317,5 +334,5 @@
     }
   ],
   "catalogVersion": 3,
-  "publishedAt": "2026-12-22T17:10:40.900Z"
+  "publishedAt": "2026-12-22T17:16:34.321Z"
 }
