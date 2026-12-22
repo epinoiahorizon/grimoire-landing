@@ -314,65 +314,8 @@
         "origin": "Atelier cast & hand-finished"
       },
       "description": "Speed, freedom, and a spark of thunder — a proud pegasus head in crisp gold filigree, pearl-white wings swept back behind a lightning bolt caught mid-strike."
-    },
-    {
-      "modelUrl": "",
-      "modelFileKey": "glb-mxyyho1e-djncw",
-      "modelFileName": "pegazues-2.glb",
-      "modelStats": {
-        "format": "GLB",
-        "fileName": "pegazues-2.glb",
-        "sizeBytes": 11397056,
-        "hash": "31ee6cb19c7436d71d7093ccbb49b0e14dd4356aa5d13a32257bdec3cdfab36c",
-        "uploadedAt": "2026-12-22T17:05:38.565Z",
-        "triangles": 379998,
-        "vertices": 193007,
-        "materials": 3,
-        "textures": 2,
-        "animations": 0,
-        "bounds": {
-          "width": 35.441,
-          "height": 38.93,
-          "depth": 9.862
-        },
-        "generator": "Khronos glTF Blender I/O v5.2.39"
-      },
-      "keepOriginalMaterials": true,
-      "featuredInHero": false,
-      "sku": "EP-005",
-      "edition": "",
-      "modelTransform": {
-        "scale": 1,
-        "rotX": 0,
-        "rotY": 0,
-        "rotZ": 0,
-        "offsetY": 0
-      },
-      "id": "piece-mxyyfmdu",
-      "name": "P2 Trial",
-      "subtitle": "Fine Jewelry · Sculpture · Character Commission",
-      "category": "pendant",
-      "categoryLabel": "Pendants",
-      "basePrice": 100,
-      "badge": "New Drop",
-      "defaultMetal": "gold-18k",
-      "defaultGem": "diamond",
-      "proceduralType": "pendant-teardrop",
-      "sizes": [
-        "45 cm",
-        "50 cm",
-        "55 cm"
-      ],
-      "sizeLabel": "Chain Length",
-      "specs": {
-        "carat": "1.20 ct",
-        "clarity": "VVS1",
-        "origin": "Atelier Cast",
-        "weight": "7.5 g"
-      },
-      "description": "Describe the craftsmanship, materials, story, and deliverables of this work here."
     }
   ],
   "catalogVersion": 3,
-  "publishedAt": "2026-12-22T17:08:39.602Z"
+  "publishedAt": "2026-12-22T17:10:32.162Z"
 }
