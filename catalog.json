@@ -334,14 +334,14 @@
     },
     {
       "modelUrl": "",
-      "modelFileKey": "glb-mxz2fhlv-80ymv",
+      "modelFileKey": "glb-mxz2jskn-d4bjg",
       "modelFileName": "vajra.glb",
       "modelStats": {
         "format": "GLB",
         "fileName": "vajra.glb",
         "sizeBytes": 12557680,
         "hash": "3271735f4aa5a219276613e7de9ebed40194ade0676c603b6ca49063717f67fb",
-        "uploadedAt": "2026-12-22T18:57:01.597Z",
+        "uploadedAt": "2026-12-22T19:00:20.230Z",
         "triangles": 379791,
         "vertices": 250187,
         "materials": 3,
@@ -448,5 +448,5 @@
     }
   ],
   "catalogVersion": 3,
-  "publishedAt": "2026-12-22T18:58:27.090Z"
+  "publishedAt": "2026-12-22T19:00:39.263Z"
 }
