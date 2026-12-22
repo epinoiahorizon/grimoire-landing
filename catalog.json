@@ -235,26 +235,9 @@
     },
     {
       "modelUrl": "/models/divine-anchor.glb",
-      "modelFileKey": "glb-mxz2xh76-aw0so",
-      "modelFileName": "divine-anchor2.glb",
-      "modelStats": {
-        "format": "GLB",
-        "fileName": "divine-anchor2.glb",
-        "sizeBytes": 959644,
-        "hash": "7fd5c017e405eb88946c558e1f1e3cf07dd8cc3c7f326e000d011e680f7c125c",
-        "uploadedAt": "2026-12-22T19:11:02.158Z",
-        "triangles": 34257,
-        "vertices": 23488,
-        "materials": 2,
-        "textures": 0,
-        "animations": 0,
-        "bounds": {
-          "width": 0.369,
-          "height": 0.142,
-          "depth": 0.634
-        },
-        "generator": "Khronos glTF Blender I/O v5.2.39"
-      },
+      "modelFileKey": "",
+      "modelFileName": "",
+      "modelStats": null,
       "keepOriginalMaterials": true,
       "featuredInHero": true,
       "sku": "EP-003",
@@ -333,15 +316,15 @@
       "description": ""
     },
     {
-      "modelUrl": "",
-      "modelFileKey": "glb-mxz2xukm-wcpec",
+      "modelUrl": "https://epinoia-catalog-writer.epinoiahorizon.workers.dev/models/vajra.glb",
+      "modelFileKey": "",
       "modelFileName": "vajra.glb",
       "modelStats": {
         "format": "GLB",
         "fileName": "vajra.glb",
         "sizeBytes": 12557680,
         "hash": "3271735f4aa5a219276613e7de9ebed40194ade0676c603b6ca49063717f67fb",
-        "uploadedAt": "2026-12-22T19:11:20.696Z",
+        "uploadedAt": "2026-12-22T19:26:32.065Z",
         "triangles": 379791,
         "vertices": 250187,
         "materials": 3,
@@ -390,15 +373,15 @@
       "description": ""
     },
     {
-      "modelUrl": "",
-      "modelFileKey": "glb-mxz2y4jr-ic95d",
+      "modelUrl": "https://epinoia-catalog-writer.epinoiahorizon.workers.dev/models/selfbeing.glb",
+      "modelFileKey": "",
       "modelFileName": "selfbeing.glb",
       "modelStats": {
         "format": "GLB",
         "fileName": "selfbeing.glb",
         "sizeBytes": 19516136,
         "hash": "2ff6da05f2bea670c5e354d68fc7bf326eddac3c240d2ba85cb5c7193403ddaf",
-        "uploadedAt": "2026-12-22T19:11:33.347Z",
+        "uploadedAt": "2026-12-22T19:26:59.420Z",
         "triangles": 379999,
         "vertices": 622939,
         "materials": 2,
@@ -448,5 +431,5 @@
     }
   ],
   "catalogVersion": 3,
-  "publishedAt": "2026-12-22T19:12:05.076Z"
+  "publishedAt": "2026-12-22T19:27:29.332Z"
 }
