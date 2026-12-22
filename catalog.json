@@ -347,17 +347,17 @@
       "defaultGem": "diamond",
       "proceduralType": "pendant-teardrop",
       "modelUrl": "",
-      "modelFileKey": "glb-mxz1o3nx-gen7l",
+      "modelFileKey": "glb-mxz1quwy-va8x1",
       "modelFileName": "vajra.glb",
       "modelStats": {
         "format": "GLB",
         "fileName": "vajra.glb",
-        "sizeBytes": 12583132,
-        "hash": "00cbe339f1dc0470a6b098ee63a279b285555ae83d9b8a075744f297b77143c2",
-        "uploadedAt": "2026-12-22T18:35:44.718Z",
-        "triangles": 379847,
-        "vertices": 250847,
-        "materials": 2,
+        "sizeBytes": 12426408,
+        "hash": "67ef48e9de48a1812bc7299c041acbd3b3f1a80c833f680ac0fab906a843a1db",
+        "uploadedAt": "2026-12-22T18:37:54.078Z",
+        "triangles": 379852,
+        "vertices": 248893,
+        "materials": 3,
         "textures": 0,
         "animations": 0,
         "bounds": {
@@ -391,5 +391,5 @@
     }
   ],
   "catalogVersion": 3,
-  "publishedAt": "2026-12-22T18:35:51.135Z"
+  "publishedAt": "2026-12-22T18:37:59.762Z"
 }
