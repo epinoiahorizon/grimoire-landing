@@ -659,10 +659,13 @@ export const PRODUCTS = ${JSON.stringify(t,null,2)};
       <div class="dev-section">
         <span class="dev-label">Publish To epinoiahorizon.com</span>
         <p class="dev-help">
-          Edits in this browser are a <strong>draft</strong> until published. Paste a GitHub <strong>fine-grained token</strong>
-          (<em>Contents: Read and write</em> on <code>epinoiahorizon/grimoire-landing</code>) once — after that every edit
-          auto-publishes <code>catalog.json</code> (and any uploaded <code>.glb</code>) to the live site, so other browsers see
-          it after ~1 minute and a cache clear never reverts it. The token is stored only in this browser.
+          The Dev Panel is where you upload <code>.glb</code> models and edit names, prices and descriptions — nothing needs to
+          go through a developer. Edits are a <strong>draft in this browser</strong> until published. One-time setup: create a
+          GitHub <strong>fine-grained token</strong> (<a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">create token</a> →
+          Repository access: only <code>epinoiahorizon/grimoire-landing</code> → Permissions → Contents: <em>Read and write</em>
+          → Generate → copy), paste it below and press Save Token. After that every edit — including uploaded <code>.glb</code>
+          files — auto-publishes to the live site; other browsers see it after ~1 minute and clearing cache never reverts it.
+          The token stays in this browser only.
         </p>
         <div class="dev-field">
           <span class="dev-label">GitHub publish token</span>
@@ -673,7 +676,7 @@ export const PRODUCTS = ${JSON.stringify(t,null,2)};
           <button type="button" class="dev-btn" id="dev-gh-clear-token">Forget Token</button>
         </div>
         <button type="button" class="btn-gold btn-full" id="dev-publish-github">
-          Publish to epinoiahorizon.com (GitHub)
+          Publish now to epinoiahorizon.com
         </button>
         <p class="dev-help" id="dev-disk-publish-status" role="status" aria-live="polite"></p>
       </div>`;h.innerHTML=`
