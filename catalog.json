@@ -369,7 +369,7 @@
       },
       "keepOriginalMaterials": true,
       "modelTransform": {
-        "scale": 1,
+        "scale": 1.2,
         "rotX": 0,
         "rotY": 0,
         "rotZ": 0,
@@ -391,5 +391,5 @@
     }
   ],
   "catalogVersion": 3,
-  "publishedAt": "2026-12-22T18:31:45.062Z"
+  "publishedAt": "2026-12-22T18:34:47.787Z"
 }
