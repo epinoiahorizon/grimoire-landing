@@ -190,7 +190,7 @@
         "origin": "Forged & Hand-Burnished",
         "weight": "24.8 g"
       },
-      "description": "An elliptical open cuff sculpted to contour the wrist bone with fluid tension. Twenty-two flush-set brilliant stones trace the upper ridge, catching architectural light with every gesture."
+      "description": ""
     },
     {
       "modelUrl": "/models/bracelet-love-002.glb",
@@ -448,5 +448,5 @@
     }
   ],
   "catalogVersion": 3,
-  "publishedAt": "2026-12-22T18:50:42.775Z"
+  "publishedAt": "2026-12-22T18:51:12.796Z"
 }
