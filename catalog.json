@@ -26,7 +26,7 @@
     {
       "id": "gold-18k",
       "name": "18K Champagne Gold",
-      "shortName": "Brass",
+      "shortName": "Yellow Brass Gold Platted",
       "swatch": "linear-gradient(135deg, #f6e2a7 0%, #cfa152 55%, #8a6423 100%)",
       "color": 15254650,
       "metalness": 1,
@@ -136,7 +136,7 @@
     {
       "id": "morganite",
       "name": "Champagne Morganite",
-      "shortName": "Morganite",
+      "shortName": "",
       "swatch": "radial-gradient(circle at 32% 30%, #ffe6de 0%, #e8a493 55%, #99584a 100%)",
       "color": 16763837,
       "attenuationColor": 14254188,
@@ -317,5 +317,5 @@
     }
   ],
   "catalogVersion": 3,
-  "publishedAt": "2026-12-22T16:31:17.712Z"
+  "publishedAt": "2026-12-22T16:31:58.021Z"
 }
