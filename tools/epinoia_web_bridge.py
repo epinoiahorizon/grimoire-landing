@@ -23,11 +23,20 @@ What it does
 2. When exporting into a local website project, also updates
    <project>/public/models/manifest.json for  Products & 3D → Hosted Model Library.
 
-After exporting (the exact folder is shown in Blender's report & the EPINOIA Web panel):
-  • Live site (epinoiahorizon.com): open Dev Panel → Products & 3D → Upload Custom .GLB /
-    .GLTF → Choose .GLB and pick the exported .glb → Apply. It appears immediately.
-  • Local website project (localhost): Dev Panel → Products & 3D → Hosted Model Library →
-    ↻ Refresh Library → pick the new model → Apply. Publishing to live needs a rebuild.
+IMPORTANT — exporting only writes a file on this computer. It does NOT change the public
+website (epinoiahorizon.com) by itself. To make a new export appear:
+  • Quickest route: send the exported .glb (from the export folder) to your web developer /
+    AI agent to add it to the live catalog (new product card + model + rebuild + deploy).
+  • Or publish it yourself from the Dev Panel:
+      1. Dev Panel → Products & 3D → + Add Product (or pick an existing piece) →
+         Upload Custom .GLB / .GLTF → Choose .GLB → pick the exported file → Apply.
+         (This shows it in THIS browser only — it is a local preview, not live yet.)
+      2. Dev Panel → Export tab → Download src/data/products.js, and copy the uploaded .glb
+         into the project's public/models/ folder.
+      3. Rebuild the site (npm run build) and deploy the dist/ folder to your host.
+  • Local project folder set (add-on preference)? Exports land directly in
+    <project>/public/models/ + manifest.json, so on localhost the Dev Panel's
+    Hosted Model Library (↻ Refresh Library) can pick them right away.
 """
 
 bl_info = {
@@ -560,7 +569,8 @@ class EPINOIA_OT_export_web(bpy.types.Operator):
             )
             where = (
                 prefix
-                + "Now open Dev Panel → Products & 3D → Upload Custom .GLB / .GLTF → Choose .GLB and select this file → Apply"
+                + "Saved on this PC only — the live site is NOT updated yet. Send this .glb to your web developer/agent to publish, "
+                "or open Dev Panel → Products & 3D → Upload Custom .GLB → Choose .GLB → Apply to preview it in your browser"
             )
         self.report(
             {"INFO"},

@@ -9,6 +9,36 @@
       "note": "Original gold + silver + ruby materials, lid reveal animation (381k tris · 7.5 MB)",
       "sizeBytes": 7837784,
       "triangles": 381289
+    },
+    {
+      "id": "bracelet-love-002",
+      "name": "Bracelet Love 002",
+      "file": "/models/bracelet-love-002.glb",
+      "productId": "bracelet-love-002",
+      "source": "bracelet-love-002.glb — exported from Blender 5.2 (Documents/EPINOIA Exports)",
+      "note": "Blackened rhodium + 18K gold cuff with ruby heart, animated (407k tris · 9.85 MB)",
+      "sizeBytes": 10330932,
+      "triangles": 407304
+    },
+    {
+      "id": "divine-anchor",
+      "name": "Divine Anchor Pendant",
+      "file": "/models/divine-anchor.glb",
+      "productId": "divine-anchor",
+      "source": "divine-anchor.glb — exported from Blender 5.2 (Documents/EPINOIA Exports)",
+      "note": "Obsidian + gold anchor pendant with pearl-silver flukes (34k tris · 13.61 MB)",
+      "sizeBytes": 14272796,
+      "triangles": 34257
+    },
+    {
+      "id": "pegazuz",
+      "name": "Pegazuz Winged Pegasus Pendant",
+      "file": "/models/pegazuz.glb",
+      "productId": "pegazuz",
+      "source": "pegazuz.glb — exported from Blender 5.2 (Documents/EPINOIA Exports)",
+      "note": "Pegasus head in obsidian + gold filigree, pearl wings, lightning bolt (380k tris · 10.87 MB)",
+      "sizeBytes": 11397336,
+      "triangles": 379998
     }
   ]
 }
